@@ -61,7 +61,7 @@ def buscar_filmes(hoje):
             "/discover/movie",
             region="BR",
             with_release_type="2|3",
-            **{"release_date.gte": hoje.isoformat(), "release_date.lte": fim.isoformat()},
+            **{"release_date.gte": (hoje - dt.timedelta(days=7)).isoformat(), "release_date.lte": fim.isoformat()},
             sort_by="popularity.desc",
             include_adult="false",
             page=pagina,
