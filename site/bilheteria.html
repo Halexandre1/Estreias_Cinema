@@ -87,7 +87,7 @@
   .vazio{color:var(--sub);text-align:center;padding:40px 10px}
 
   /* premissas do lucro */
-  .premissas{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:13px;color:#cfcfcf}
+  .premissas{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 0;font-size:13px;color:#cfcfcf}
   .premissas b{color:var(--txt)}
   .premissas label{display:flex;align-items:center;gap:8px}
   .premissas select{padding:5px 8px;font-size:13px}
@@ -123,7 +123,7 @@
   .ck{width:22px;height:22px;border-radius:6px;border:1.5px solid #555;background:none;color:#111;font-weight:800;font-size:13px;cursor:pointer;display:grid;place-items:center}
   .ck.on{background:var(--acc);border-color:var(--acc)}
   .ck:hover{border-color:var(--acc)}
-  .bandeja{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(140%);z-index:40;background:#1c1c1c;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s;max-width:94vw}
+  .bandeja{position:fixed;left:50%;bottom:52px;transform:translateX(-50%) translateY(140%);z-index:40;background:#1c1c1c;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s;max-width:94vw}
   .bandeja.on{transform:translateX(-50%)}
   .bandeja .sel{display:flex;gap:6px;flex-wrap:wrap}
   .bandeja .sel span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
@@ -167,6 +167,10 @@
 
   footer{border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;text-align:center;padding:22px 16px;line-height:1.7}
   footer a{color:var(--txt)}
+  footer{padding-bottom:60px}
+  .barra-fixa{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(10,10,10,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line2);color:var(--sub);font-size:12.5px;text-align:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+  .barra-fixa b{color:var(--txt);letter-spacing:.06em}
+  .barra-fixa a{color:var(--acc);text-decoration:none;font-weight:600}
 
   @media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:860px){.filtros{position:static}}
@@ -242,18 +246,6 @@
 
   <section class="bloco">
     <h2>Ranking completo <span>Clique no título de uma coluna para ordenar</span></h2>
-    <div class="premissas">
-      <b>Como o lucro é estimado:</b>
-      <label>Parte do estúdio na bilheteria
-        <select id="p-estudio" onchange="premissas()">
-          <option value="40">40%</option><option value="45">45%</option><option value="50" selected>50%</option><option value="55">55%</option><option value="60">60%</option>
-        </select></label>
-      <label>Marketing (% do orçamento)
-        <select id="p-mkt" onchange="premissas()">
-          <option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option><option value="100">100%</option>
-        </select></label>
-      <span class="formula" id="formula"></span>
-    </div>
     <div class="tab-wrap">
       <table>
         <thead><tr id="cab"></tr></thead>
@@ -266,6 +258,18 @@
         <button class="btn" id="mais" onclick="limite+=50;renderTabela()">Mostrar mais</button>
         <button class="btn" onclick="exportar()">Baixar CSV (Excel)</button>
       </span>
+    </div>
+    <div class="premissas">
+      <b>Como o lucro é estimado:</b>
+      <label>Parte do estúdio na bilheteria
+        <select id="p-estudio" onchange="premissas()">
+          <option value="40">40%</option><option value="45">45%</option><option value="50" selected>50%</option><option value="55">55%</option><option value="60">60%</option>
+        </select></label>
+      <label>Marketing (% do orçamento)
+        <select id="p-mkt" onchange="premissas()">
+          <option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option><option value="100">100%</option>
+        </select></label>
+      <span class="formula" id="formula"></span>
     </div>
   </section>
 </main>
@@ -285,11 +289,12 @@
   </div>
 </div>
 
+<div class="barra-fixa">Feito por <b>HAlexandre</b> · <a href="https://www.linkedin.com/in/herbert-lemos/" target="_blank" rel="noopener">LinkedIn</a></div>
+
 <footer>
-  Feito por HAlexandre · <a href="https://www.linkedin.com/in/herbert-lemos/" target="_blank" rel="noopener">LinkedIn</a><br>
   <span id="atualizado"></span><br>
   Dados de filmes e bilheteria: TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.<br>
-  Os valores são aproximados e podem diferir de fontes oficiais. "Corrigido" atualiza os valores pela inflação dos EUA (índice CPI-U) até o ano mais recente disponível; em clássicos relançados várias vezes o valor corrigido fica exagerado, porque a bilheteria somada inclui os relançamentos. Lucro estimado = parte do estúdio na bilheteria − orçamento − marketing, pela regra de mercado ajustável acima da tabela. Não inclui streaming, TV, produtos licenciados, incentivos fiscais nem participações de elenco: é uma estimativa, não o resultado contábil real.
+  Os valores são aproximados e podem diferir de fontes oficiais. "Corrigido" atualiza os valores pela inflação dos EUA (índice CPI-U) até o ano mais recente disponível; em clássicos relançados várias vezes o valor corrigido fica exagerado, porque a bilheteria somada inclui os relançamentos. Lucro estimado = parte do estúdio na bilheteria − orçamento − marketing, pela regra de mercado ajustável abaixo da tabela. Não inclui streaming, TV, produtos licenciados, incentivos fiscais nem participações de elenco: é uma estimativa, não o resultado contábil real.
 </footer>
 
 <script>
