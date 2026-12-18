@@ -158,9 +158,13 @@ def inflacao(ano_atual):
         por_ano = {}
         for x in dados["Results"]["series"][0]["data"]:
             if x["period"].startswith("M") and x["period"] != "M13":
-                por_ano.setdefault(int(x["year"]), []).append(float(x["value"]))
+                try:
+                    por_ano.setdefault(int(x["year"]), []).append(float(x["value"]))
+                except ValueError:  # mês sem divulgação (ex.: "-")
+                    continue
         for a, vals in por_ano.items():
-            indices[a] = round(sum(vals) / len(vals), 3)
+            if len(vals) >= 3:   # ano com poucos meses ainda não entra
+                indices[a] = round(sum(vals) / len(vals), 3)
         fonte = "BLS (CPI-U dos EUA)"
     except Exception as e:  # noqa: BLE001
         print("Inflação: API do BLS indisponível, usando tabela de reserva:", e)
