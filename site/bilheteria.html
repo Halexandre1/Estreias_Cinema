@@ -95,6 +95,7 @@
   .sit{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
   .sit.ok{background:rgba(127,216,138,.12);color:#7fd88a}
   .sit.emp{background:rgba(245,197,24,.12);color:var(--acc)}
+  .sit.emp{}
   .sit.pre{background:rgba(255,123,114,.12);color:#ff7b72}
 
   /* tooltip */
@@ -233,6 +234,8 @@ const lucro=f=>f.orcamento?f.receita*PARTE-custoTotal(f):null;
 const equilibrio=f=>f.orcamento?custoTotal(f)/PARTE:null;   // bilheteria necessária para empatar
 function situacao(f){
   const e=equilibrio(f); if(!e) return null;
+  const dias=(Date.now()-Date.parse(f.estreia||"2000-01-01"))/864e5;
+  if(dias<60 && f.receita<e) return {c:"emp",t:"▶ Em cartaz"};   // ainda arrecadando: cedo para julgar
   const r=f.receita/e;
   if(r>=1.1) return {c:"ok",t:"✓ Lucro"};
   if(r>=0.9) return {c:"emp",t:"≈ Empate"};
