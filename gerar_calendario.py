@@ -88,6 +88,7 @@ def buscar_filmes(hoje):
             "generos": ", ".join(g["name"] for g in d.get("genres", [])),
             "duracao": d.get("runtime") or 0,
             "imdb": d.get("imdb_id"),
+            "popularidade": round(f.get("popularity", 0), 1),
         })
     filmes.sort(key=lambda x: (x["estreia"], x["titulo"]))
     return filmes
@@ -168,6 +169,11 @@ def main():
     os.makedirs(os.path.dirname(SAIDA) or ".", exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8", newline="") as arq:
         arq.write(montar_ics(filmes, agora))
+    # lista em JSON para os avisos semanais do Telegram (repositório Alertas_Telegram)
+    with open(os.path.join(os.path.dirname(SAIDA) or ".", "estreias.json"), "w", encoding="utf-8") as arq:
+        json.dump({"atualizado_em": agora.isoformat(),
+                   "filmes": [dict(f, estreia=f["estreia"].isoformat()) for f in filmes]},
+                  arq, ensure_ascii=False, indent=1)
     print(f"{len(filmes)} estreias gravadas em {SAIDA}")
 
 
