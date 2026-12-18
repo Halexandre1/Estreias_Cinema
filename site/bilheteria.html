@@ -123,8 +123,8 @@
   .ck{width:22px;height:22px;border-radius:6px;border:1.5px solid #555;background:none;color:#111;font-weight:800;font-size:13px;cursor:pointer;display:grid;place-items:center}
   .ck.on{background:var(--acc);border-color:var(--acc)}
   .ck:hover{border-color:var(--acc)}
-  .bandeja{position:fixed;left:50%;bottom:52px;transform:translateX(-50%) translateY(140%);z-index:40;background:#1c1c1c;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s;max-width:94vw}
-  .bandeja.on{transform:translateX(-50%)}
+  .bandeja{position:fixed;left:50%;bottom:52px;transform:translateX(-50%) translateY(calc(100% + 90px));visibility:hidden;z-index:40;background:#1c1c1c;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s,visibility .25s;max-width:94vw}
+  .bandeja.on{transform:translateX(-50%);visibility:visible}
   .bandeja .sel{display:flex;gap:6px;flex-wrap:wrap}
   .bandeja .sel span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
   .btn.acc{background:var(--acc);color:#111;border-color:var(--acc)}
