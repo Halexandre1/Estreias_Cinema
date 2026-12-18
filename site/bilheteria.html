@@ -66,7 +66,7 @@
   .tab-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   th{position:sticky;top:0;text-align:left;font-size:12px;font-weight:600;color:var(--sub);padding:10px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;cursor:pointer;user-select:none;background:var(--card)}
-  th.num,td.num{text-align:right}
+  th.num,td.num{text-align:right;white-space:nowrap}
   th:hover{color:var(--txt)}
   th.ord{color:var(--acc)}
   th .seta{display:inline-block;width:10px}
@@ -285,7 +285,7 @@
   Feito por HAlexandre · <a href="https://www.linkedin.com/in/herbert-lemos/" target="_blank" rel="noopener">LinkedIn</a><br>
   <span id="atualizado"></span><br>
   Dados de filmes e bilheteria: TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.<br>
-  Os valores são aproximados e podem diferir de fontes oficiais. "Corrigido" atualiza os valores pela inflação dos EUA (índice CPI-U) até o ano mais recente disponível. Lucro estimado = parte do estúdio na bilheteria − orçamento − marketing, pela regra de mercado ajustável acima da tabela. Não inclui streaming, TV, produtos licenciados, incentivos fiscais nem participações de elenco: é uma estimativa, não o resultado contábil real.
+  Os valores são aproximados e podem diferir de fontes oficiais. "Corrigido" atualiza os valores pela inflação dos EUA (índice CPI-U) até o ano mais recente disponível; em clássicos relançados várias vezes o valor corrigido fica exagerado, porque a bilheteria somada inclui os relançamentos. Lucro estimado = parte do estúdio na bilheteria − orçamento − marketing, pela regra de mercado ajustável acima da tabela. Não inclui streaming, TV, produtos licenciados, incentivos fiscais nem participações de elenco: é uma estimativa, não o resultado contábil real.
 </footer>
 
 <script>
@@ -544,7 +544,7 @@ function renderAnalise(){
       <div class="eixo">${dados.map(d=>`<span>${d.ano%5===0||d.ano===dados[dados.length-1].ano?"’"+String(d.ano).slice(2):""}</span>`).join("")}</div>`;
     ligarHover("an-col",dados,d=>`<b>${d.ano}</b><span>Top ${d.n} somado:</span> ${din(d.v)}<br><span>Maior:</span> ${esc(d.top.titulo)} (${din(d.top.receita,1)})`);
     el.querySelectorAll("[data-i]").forEach(c=>c.onclick=()=>{ANO=String(dados[+c.dataset.i].ano);anos_();});
-    nota.textContent=`Clique numa coluna para ver o ano. ${CORRIGIR?"Valores corrigidos pela inflação.":"Valores da época: os anos recentes ficam naturalmente maiores; use \"Corrigido\" para comparar de forma justa."}`;
+    nota.textContent=`Clique numa coluna para ver o ano. ${CORRIGIR?"Valores corrigidos pela inflação. Atenção: clássicos relançados várias vezes (como ...E o Vento Levou e os desenhos da Disney) somam todos os relançamentos, então o valor corrigido deles fica exagerado.":"Valores da época: os anos recentes ficam naturalmente maiores; use \"Corrigido\" para comparar de forma justa."}`;
   } else if(VISAO==="estudio"){
     $("an-sub").textContent=rotuloPeriodo();
     const por={}; FILTRADOS.forEach(f=>f.estudios.forEach(e=>{const o=(por[e]=por[e]||{nome:e,v:0,n:0,l:0});o.v+=f.receita;o.n++;if(lucro(f)!=null)o.l+=lucro(f)}));
