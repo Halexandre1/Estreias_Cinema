@@ -1,0 +1,1505 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HAlexandre//Estreias Cinema//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:🎬 Estreias no Cinema
+X-WR-CALDESC:Estreias nos cinemas do Brasil com link do IMDb - HAlexandre
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:tmdb-23446@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:🎬 One Piece: Aventura na Ilha Espiral
+DESCRIPTION:Título original: ワンピース ねじまき島の冒険\nGê
+ nero: Ação\, Animação\, Aventura\nDuração: 0h55\n\nLuffy e sua tripu
+ lação têm o Going Merry roubado e acabam envolvidos em uma disputa pelo
+  Relógio de Diamante\, cobiçado por diferentes grupos de piratas. Quando
+  Nami é sequestrada e forçada a se casar com o temido Rei Urso\, os Chap
+ éus de Palha se unem aos Irmãos Ladrões para enfrentá-los\, resgatar N
+ ami e libertar a Ilha do Relógio da tirania.\n\nIMDb: https://www.imdb.co
+ m/title/tt0832449/
+URL:https://www.imdb.com/title/tt0832449/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: One Piece: Aventura na Ilha Espiral
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-44725@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:🎬 One Piece: O Reino de Chopper na Ilha dos Animais Estranhos
+DESCRIPTION:Título original: ワンピース 珍獣島のチョッパー
+ 王国\nGênero: Ação\, Animação\, Aventura\nDuração: 0h56\n\nChoppe
+ r chega a uma ilha habitada por animais extraordinários e é proclamado r
+ ei deles\, enquanto um grupo de caçadores tenta obter chifres valiosos ca
+ pazes de conceder um poder imenso. Luffy e seus amigos precisam proteger o
+ s habitantes da ilha antes que seja tarde demais.\n\nIMDb: https://www.imd
+ b.com/title/tt0997084/
+URL:https://www.imdb.com/title/tt0997084/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: One Piece: O Reino de Chopper na Ilha dos Animais
+  Estranhos
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1170608@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:🎬 Duna: Parte Três
+DESCRIPTION:Título original: Dune: Part Three\nGênero: Ficção científi
+ ca\, Aventura\nDuração: 2h30\n\nNa qualidade de Imperador\, Paul Atreide
+ s debate-se com as consequências da sua ascensão ao poder\, enquanto con
+ spirações políticas e uma guerra santa que se estende por toda a galáx
+ ia ameaçam o futuro que só ele consegue prever.\n\nIMDb: https://www.imd
+ b.com/title/tt31378509/
+URL:https://www.imdb.com/title/tt31378509/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Duna: Parte Três
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1003596@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:🎬 Vingadores: Doutor Destino
+DESCRIPTION:Título original: Avengers: Doomsday\nGênero: Ficção cientí
+ fica\, Ação\, Aventura\nDuração: 2h29\n\nHeróis icônicos de três un
+ iversos diferentes são colocados em rota de colisão mortal e enfrentam u
+ ma ameaça existencial sem precedentes\, diferente de tudo que já vivenci
+ aram antes.\n\nIMDb: https://www.imdb.com/title/tt21357150/
+URL:https://www.imdb.com/title/tt21357150/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Vingadores: Doutor Destino
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1437981@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:🎬 Covarde
+DESCRIPTION:Título original: Les Braves\nGênero: Drama\, Romance\, Guerra
+ \nDuração: 2h08\n\nEm 1916\, em plena Primeira Guerra Mundial\, o jovem 
+ soldado belga Pierre é enviado para o brutal fronte de batalha das trinch
+ eiras. Para tentar manter a sanidade\, ele decide juntar-se a uma trupe de
+  teatro improvisada nos bastidores da linha inimiga. Lá\, Pierre conhece 
+ Francis\, o líder criativo do grupo\, e os dois acabam desenvolvendo uma 
+ intensa e secreta história de amor.\n\nIMDb: https://www.imdb.com/title/t
+ t39328391/
+URL:https://www.imdb.com/title/tt39328391/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Covarde
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1300926@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:🎬 Angry Birds 3: O Filme
+DESCRIPTION:Título original: The Angry Birds Movie 3\nGênero: Aventura\, 
+ Animação\, Comédia\, Família\, Ficção científica\nDuração: 1h36\n
+ \nAcompanhe Red em uma aventura inédita que se tornará a mais importante
+  de sua vida. O pássaro mais irritado do mundo terá que lidar com a pate
+ rnidade ao mesmo tempo em que faz de tudo para salvar o mundo.\n\nIMDb: ht
+ tps://www.imdb.com/title/tt32557122/
+URL:https://www.imdb.com/title/tt32557122/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Angry Birds 3: O Filme
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1260649@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:🎬 Jumanji: Mundo Real
+DESCRIPTION:Título original: Jumanji: Open World\nGênero: Aventura\, Com
+ édia\, Fantasia\nDuração: 2h01\n\nNossos heróis já escaparam das selv
+ as de Jumanji antes\, mas desta vez o jogo vem até nós. Jumanji se liber
+ ta do console\, liberando o caos em nosso mundo.\n\nIMDb: https://www.imdb
+ .com/title/tt26735127/
+URL:https://www.imdb.com/title/tt26735127/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Jumanji: Mundo Real
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1021848@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:🎬 Rainha ao Mar
+DESCRIPTION:Título original: Queen at Sea\nGênero: Drama\nDuração: 2h01
+ \n\nAo ver a mãe idosa sofrendo de demência em estágio avançado\, Aman
+ da volta para Londres com a filha adolescente. Amanda e seu padrasto se en
+ contram divididos por um conflito moral: Leslie ainda é capaz de tomar de
+ cisões críticas? Se não\, quem seria seu novo responsável: o cônjuge\
+ , a filha ou uma instituição?\n\nIMDb: https://www.imdb.com/title/tt2754
+ 1205/
+URL:https://www.imdb.com/title/tt27541205/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Rainha ao Mar
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-587357@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:🎬 Senhorita Moxy
+DESCRIPTION:Título original: Miss Moxy\nGênero: Aventura\, Animação\, C
+ omédia\, Família\nDuração: 1h28\n\nMiss Moxy\, uma gata doméstica\, s
+ e perde durante as férias e precisa encontrar o caminho de volta para cas
+ a com a ajuda das criaturas mais desprezíveis que um gato pode imaginar: 
+ um cachorro bobo e um pássaro velho. Durante a jornada\, ela amplia sua v
+ isão de mundo e descobre o verdadeiro significado de amizade.\n\nIMDb: ht
+ tps://www.imdb.com/title/tt33996352/
+URL:https://www.imdb.com/title/tt33996352/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Senhorita Moxy
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1381273@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:🎬 Tigre de Papel
+DESCRIPTION:Título original: Paper Tiger\nGênero: Crime\, Drama\, Thrille
+ r\nDuração: 1h55\n\nTigre de Papel acompanha a história de dois irmãos
+  em busca do sonho americano. Enquanto o engenheiro Irwin Pearl construiu 
+ uma família com Hester\, Gary seguiu carreira na polícia. Quando Gary ap
+ resenta ao irmão uma oportunidade de negócio boa demais para ser verdade
+ \, os dois se envolvem com o perigoso mundo da máfia russa\, e os laços 
+ familiares começam a se romper\, com consequências que mudam suas vidas 
+ para sempre.\n\nIMDb: https://www.imdb.com/title/tt34385689/
+URL:https://www.imdb.com/title/tt34385689/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Tigre de Papel
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1440769@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:🎬 Beekeeper 2: Sem Perdão
+DESCRIPTION:Título original: The Beekeeper 2\nGênero: Ação\, Crime\, Th
+ riller\nDuração: 1h56\n\nAgora um homem procurado\, o ex-assassino do go
+ verno Adam Clay continua sua vingança contra aqueles que o prejudicaram.\
+ n\nIMDb: https://www.imdb.com/title/tt35935357/
+URL:https://www.imdb.com/title/tt35935357/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Beekeeper 2: Sem Perdão
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1599230@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:🎬 Elsinore
+DESCRIPTION:Gênero: Drama\nDuração: 1h51\n\nIMDb: https://www.imdb.com/t
+ itle/tt37363222/
+URL:https://www.imdb.com/title/tt37363222/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Elsinore
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-621304@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:🎬 Filhos de Sangue e Osso
+DESCRIPTION:Título original: Children of Blood and Bone\nGênero: Fantasia
+ \, Ação\, Aventura\nDuração: 2h26\n\nNo mundo de Orïsha\, uma jovem p
+ arte em uma missão para recuperar a magia que foi violentamente roubada d
+ e seu povo. Ela e seu irmão se aliam à filha e ao filho do rei para luta
+ r contra seu governo brutal.\n\nIMDb: https://www.imdb.com/title/tt6779038
+ /
+URL:https://www.imdb.com/title/tt6779038/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Filhos de Sangue e Osso
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1364953@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:🎬 Marama: A Herança do Mal
+DESCRIPTION:Título original: Mārama\nGênero: Terror\, Drama\, Mistério\
+ nDuração: 1h29\n\nEm 1859\, a jovem maori Mary viaja da Nova Zelândia p
+ ara North Yorkshire\, na Inglaterra\, em busca de informações sobre sua 
+ família. Ao chegar\, é acolhida por um aristocrata e ex-baleeiro admirad
+ or de sua cultura e que lhe oferece um emprego de governanta de sua neta. 
+ No entanto\, ela começa a ter visões e pesadelos na casa relacionados a 
+ uma horrível herança colonial.\n\nIMDb: https://www.imdb.com/title/tt152
+ 84556/
+URL:https://www.imdb.com/title/tt15284556/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Marama: A Herança do Mal
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1520592@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:🎬 River: Morte Sem Rosto
+DESCRIPTION:Título original: River\nGênero: Terror\, Thriller\nDuração:
+  1h32\n\nTrês irmãos se reencontram para espalhar as cinzas do pai em um
+  rio remoto. Mas quando o barco quebra\, longe de qualquer ajuda e sem sin
+ al de celular\, eles descobrem que não estão sozinhos. Um assassino masc
+ arado está à espreita\, e no meio do rio não há para onde correr.\n\nI
+ MDb: https://www.imdb.com/title/tt33085567/
+URL:https://www.imdb.com/title/tt33085567/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: River: Morte Sem Rosto
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1422041@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:🎬 A Bola Preta
+DESCRIPTION:Título original: La bola negra\nGênero: Drama\, Guerra\nDura
+ ção: 2h35\n\nAs histórias de três homens cujas vidas estão intimament
+ e ligadas pelo desejo\, pela dor e pela herança\, ao longo de três époc
+ as diferentes: 1932\, 1937 e 2017.\n\nIMDb: https://www.imdb.com/title/tt3
+ 5511966/
+URL:https://www.imdb.com/title/tt35511966/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: A Bola Preta
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1492198@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:🎬 Artificial
+DESCRIPTION:Gênero: História\, Drama\, Comédia\, Thriller\nDuração: 2h
+ 20\n\nEm novembro de 2023\, em meio ao auge do boom global da inteligênci
+ a artificial\, o cofundador da OpenAI\, Ilya Sutskever\, uniu forças com 
+ o conselho administrativo da empresa para tomar uma das decisões mais mar
+ cantes que transformaram drasticamente a empresa como a conhecemos hoje: a
+  demissão do atual CEO\, Sam Altman. Essa decisão controversa provocaria
+  uma enorme reação negativa\, resultando\, por fim\, no retorno de Altma
+ n cinco dias depois.\n\nIMDb: https://www.imdb.com/title/tt37171180/
+URL:https://www.imdb.com/title/tt37171180/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Artificial
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1461490@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:🎬 Hershey
+DESCRIPTION:Gênero: Drama\, História\, Romance\nDuração: 1h50\n\nA hist
+ ória real de Milton e Kitty Hershey\, que\, diante de uma tragédia\, dec
+ idem deixar sua fortuna acumulada através de chocolates nas mãos de cria
+ nças.\n\nIMDb: https://www.imdb.com/title/tt17055444/
+URL:https://www.imdb.com/title/tt17055444/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Hershey
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1421903@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:🎬 Lobis-Homem
+DESCRIPTION:Título original: Werwulf\nGênero: Terror\nDuração: 2h00\n\n
+ Uma história arrepiante sobre devoção\, danação e o diabo que existe 
+ dentro de nós.\n\nIMDb: https://www.imdb.com/title/tt35514120/
+URL:https://www.imdb.com/title/tt35514120/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Lobis-Homem
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1476614@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:🎬 O Sentido da Vida
+DESCRIPTION:Título original: 急に具合が悪くなる\nGênero: Drama\n
+ Duração: 3h16\n\nDiretora de uma instituição de cuidados para idosos\,
+  Marie-Lou se esforça para introduzir uma filosofia de atendimento basead
+ a na escuta e no respeito à dignidade dos residentes\, apesar da resistê
+ ncia de parte de sua equipe. Seu encontro com Mari\, uma diretora de teatr
+ o japonesa que luta contra o câncer\, altera profundamente seu caminho. A
+ o formarem uma amizade profunda e de apoio mútuo\, as duas unem forças e
+ m uma luta para tornar o impossível possível.\n\nIMDb: https://www.imdb.
+ com/title/tt36834996/
+URL:https://www.imdb.com/title/tt36834996/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: O Sentido da Vida
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1336166@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:🎬 Rolling Loud: Um Festival de Problemas
+DESCRIPTION:Título original: Rolling Loud: The Movie\nGênero: Comédia\nD
+ uração: 1h35\n\nUm pai toma uma decisão errônea ao levar seu filho a u
+ m festival de hip-hop\, o que provoca o caos entre a multidão\, a seguran
+ ça e a dinâmica familiar com os excêntricos companheiros.\n\nIMDb: http
+ s://www.imdb.com/title/tt33184695/
+URL:https://www.imdb.com/title/tt33184695/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Rolling Loud: Um Festival de Problemas
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1384758@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:🎬 A Era do Gelo: Mundo de Lava
+DESCRIPTION:Título original: Ice Age: Boiling Point\nGênero: Aventura\, A
+ nimação\, Família\, Comédia\nDuração: 1h28\n\nUma aventura alucinant
+ e repleta de dinossauros e lava\, que leva Manny\, Sid\, Diego\, Ellie\, S
+ crat e o resto do bando pelas regiões inexploradas do perigoso Mundo Perd
+ ido.\n\nIMDb: https://www.imdb.com/title/tt34512981/
+URL:https://www.imdb.com/title/tt34512981/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: A Era do Gelo: Mundo de Lava
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1391239@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:🎬 A Grande Estreia
+DESCRIPTION:Título original: The Debut\nGênero: Música\, Comédia\, Dram
+ a\nDuração: 1h45\n\nQuando Mona Friedman é escalada para um papel menor
+  em um pequeno teatro comunitário\, ela se transforma de uma dona de casa
+  tímida e despretensiosa em uma fervorosa atriz do Método\, disposta a q
+ ualquer coisa para proteger a integridade artística de seu personagem sec
+ undário — mesmo que isso signifique travar uma guerra contra o diretor 
+ dominador do espetáculo.\n\nIMDb: https://www.imdb.com/title/tt34718200/
+URL:https://www.imdb.com/title/tt34718200/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: A Grande Estreia
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1124006@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:🎬 O Senhor das Armas 2
+DESCRIPTION:Título original: Lords of War\nGênero: Crime\, Thriller\, Dra
+ ma\n\nYuri Orlov\, o traficante de armas mais famoso do mundo\, descobre q
+ ue tem um filho\, Anton\, que está tentando superar o pai ao montar um ex
+ ército de mercenários para lutar nos conflitos do Oriente Médio dos Est
+ ados Unidos\, desencadeando uma rivalidade entre pai e filho.\n\nIMDb: htt
+ ps://www.imdb.com/title/tt27706987/
+URL:https://www.imdb.com/title/tt27706987/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: O Senhor das Armas 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-920167@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:🎬 Witch on the Holy Night - O Filme
+DESCRIPTION:Título original: 魔法使いの夜\nGênero: Animação\, Fan
+ tasia\, Drama\nDuração: 2h10\n\nAoko Aozaki\, uma estudante do ensino m
+ édio comum\, é na verdade uma maga que vive no mundo atual... apesar de 
+ ainda ser apenas uma aprendiz. Ela passa seus dias morando com sua colega 
+ de quarto\, Alice Kuonji\, enquanto se esforça para se tornar uma maga co
+ mpleta... A garota conhece um garoto.\n\nIMDb: https://www.imdb.com/title/
+ tt31970593/
+URL:https://www.imdb.com/title/tt31970593/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Witch on the Holy Night - O Filme
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1372443@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:🎬 A Vida Por Um Sonho
+DESCRIPTION:Título original: Mr. Irrelevant\nGênero: Drama\nDuração: 2h
+ 05\n\nA emocionante história do impacto inspirador e duradouro que John T
+ uggle deixou em sua equipe e em seus companheiros após ser escolhido pelo
+  New York Giants.\n\nIMDb: https://www.imdb.com/title/tt30093348/
+URL:https://www.imdb.com/title/tt30093348/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: A Vida Por Um Sonho
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1401459@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:🎬 Fjord
+DESCRIPTION:Gênero: Drama\nDuração: 2h26\n\nUma família romeno-noruegue
+ sa se muda para uma pequena cidade e vê a educação de seus filhos ser q
+ uestionada quando contusões são encontradas no corpo da filha mais velha
+ .\n\nIMDb: https://www.imdb.com/title/tt35410859/
+URL:https://www.imdb.com/title/tt35410859/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Fjord
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1340208@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:🎬 Karōshi: Código de Honra
+DESCRIPTION:Título original: Karōshi\nGênero: Ação\, Thriller\n\nEm um
+ a Manhattan de um futuro próximo\, a lealdade corporativa e a tradição 
+ cultural remodelam completamente o cotidiano. Quando um estranho misterios
+ o se infiltra em uma empresa influente logo após a morte de um funcionár
+ io\, ele passa a expor o sistema violento e implacável oculto sob uma fac
+ hada impecável.\n\nIMDb: https://www.imdb.com/title/tt33295857/
+URL:https://www.imdb.com/title/tt33295857/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Karōshi: Código de Honra
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1425859@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:🎬 Vestígios
+DESCRIPTION:Título original: Remain\nGênero: Romance\, Mistério\, Terror
+ \n\nQuando o recluso arquiteto Tate Gordon se muda para uma pequena cidade
+  litorânea para concluir seu mais recente projeto\, ele conhece uma jovem
+  fascinante que o tira de sua concha e o coloca no centro de um mistério 
+ mortal que paira sobre a cidade.\n\nIMDb: https://www.imdb.com/title/tt356
+ 21542/
+URL:https://www.imdb.com/title/tt35621542/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Vestígios
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1147572@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:🎬 Nárnia: O Sobrinho do Mago
+DESCRIPTION:Título original: Narnia: The Magician's Nephew\nGênero: Açã
+ o\, Fantasia\, Família\nDuração: 2h00\n\nDuas crianças descobrem um bo
+ sque repleto de charcos que conduzem a outros mundos. Um deles leva-as a u
+ ma cidade morta sob um sol moribundo\, onde despertam uma rainha que exter
+ minou a sua população e a trazem acidentalmente de volta para Londres.\n
+ \nIMDb: https://www.imdb.com/title/tt9077514/
+URL:https://www.imdb.com/title/tt9077514/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Nárnia: O Sobrinho do Mago
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1380163@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:🎬 Pendulum
+DESCRIPTION:Gênero: Terror\, Mistério\nDuração: 1h49\n\nO casal Patrick
+  e Abigail viaja para um retiro espiritual no Novo México em busca de cur
+ a após uma tragédia. Disposto a tudo para ajudar a esposa\, Patrick pass
+ a a desconfiar das intenções e dos métodos pouco convencionais da enigm
+ ática líder do grupo\, enquanto Abigail se deixa envolver cada vez mais 
+ por ela. Com a paranoia crescendo\, o casal precisa descobrir se as terapi
+ as oferecidas trazem de fato a cura que procuram ou se escondem um segredo
+  aterrorizante que ameaça consumi-los.\n\nIMDb: https://www.imdb.com/titl
+ e/tt34378250/
+URL:https://www.imdb.com/title/tt34378250/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Pendulum
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1084728@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:🎬 Asterix: O Reino da Nubia
+DESCRIPTION:Título original: Astérix - Le Royaume de Nubie\nGênero: Anim
+ ação\, Aventura\, Comédia\, Família\, Fantasia\nDuração: 1h26\n\nA t
+ ranquilidade da aldeia de Asterix e Obelix chega ao fim quando\, por acide
+ nte\, uma poção misteriosa transforma todos os moradores em crianças! C
+ om os romanos prontos para atacar\, a dupla parte em uma missão até o di
+ stante Reino da Núbia em busca de um ingrediente raro\, o único capaz de
+  desfazer essa transformação.\n\nIMDb: https://www.imdb.com/title/tt3224
+ 3339/
+URL:https://www.imdb.com/title/tt32243339/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Asterix: O Reino da Nubia
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1084409@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:🎬 Como Nasce um Assassino
+DESCRIPTION:Título original: A Talent for Murder\nGênero: Thriller\, Dram
+ a\, Crime\nDuração: 1h46\n\nA escritora Patricia Highsmith\, autora do c
+ lássico O talentoso Ripley\, tem um encontro curioso e intenso com um jov
+ em agente literário determinado a convencê-la a lançar mais um livro.\n
+ \nIMDb: https://www.imdb.com/title/tt14129116/
+URL:https://www.imdb.com/title/tt14129116/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Como Nasce um Assassino
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1511780@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:🎬 Mulher Desconhecida
+DESCRIPTION:Título original: Kvinde ukendt\nGênero: Drama\, Thriller\nDur
+ ação: 2h14\n\nMarie\, uma jovem babá e empregada doméstica\, está pre
+ stes a se casar com seu patrão\, Christian\, um viúvo rico e mais velho.
+  No entanto\, ela esconde um segredo: durante a Segunda Guerra Mundial\, t
+ eve um relacionamento com um soldado alemão. Agora\, com o passado ameaç
+ ando vir à tona\, ela se vê forçada a fazer de tudo para preservar seu 
+ novo status de senhora da casa em meio ao caos do pós-guerra.\n\nIMDb: ht
+ tps://www.imdb.com/title/tt34888026/
+URL:https://www.imdb.com/title/tt34888026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Mulher Desconhecida
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1425472@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:🎬 O Último Rastro
+DESCRIPTION:Título original: The Rescue\nGênero: Faroeste\, Thriller\n\nU
+ m ex-peão de rodeio decide agir por conta própria quando sua filha é se
+ questrada para o pagamento de um resgate. Com seu fiel cachorro ao lado\, 
+ ele parte em uma missão para trazê-la de volta e não medirá esforços 
+ para encontrá-la.\n\nIMDb: https://www.imdb.com/title/tt35606013/
+URL:https://www.imdb.com/title/tt35606013/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: O Último Rastro
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1466228@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:🎬 The Comeback King
+DESCRIPTION:Gênero: Comédia\, Faroeste\, Romance\nDuração: 2h09\n\nIMDb
+ : https://www.imdb.com/title/tt36593129/
+URL:https://www.imdb.com/title/tt36593129/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: The Comeback King
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1473784@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:🎬 Bunker
+DESCRIPTION:Gênero: Drama\, Thriller\nDuração: 2h06\n\nUm arquiteto acei
+ ta construir um bunker de sobrevivência para um bilionário da tecnologia
+ \, uma decisão controversa que gera uma crise profunda no casamento de 17
+  anos com sua esposa.\n\nIMDb: https://www.imdb.com/title/tt36770512/
+URL:https://www.imdb.com/title/tt36770512/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Bunker
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1480503@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:🎬 CoComelon: O Filme
+DESCRIPTION:Título original: CoComelon: The Movie\nGênero: Animação\, F
+ amília\, Aventura\, Fantasia\, Comédia\n\nNo primeiro dia de aula\, JJ d
+ escobre que seu amado ursinho de pelúcia Boba desapareceu. A partir disso
+ \, ele e seus amigos Cody\, CeCe e Nina embarcam em uma missão que os tra
+ nsporta para a mágica Terra dos Achados e Perdidos\, governada pela Princ
+ esa Harmony. Lá existe uma única regra: nada de cantar.\n\nIMDb: https:/
+ /www.imdb.com/title/tt31339071/
+URL:https://www.imdb.com/title/tt31339071/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: CoComelon: O Filme
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1517333@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:🎬 K-Pop: O Debut
+DESCRIPTION:Título original: K-POP: The Debut\nGênero: Música\, Comédia
+ \n\nLizzy Lee é uma jovem coreano-americana que passou a vida inteira seg
+ uindo o caminho escolhido por sua família. Tudo muda quando ela conquista
+  uma vaga em uma competição televisionada mundialmente para formar o pr
+ óximo grande girl group de K-pop. Decidida a correr atrás do sonho que p
+ recisa manter em segredo\, ela viaja para Seul\, na Coreia do Sul. Cercada
+  por artistas extraordinárias de várias partes do mundo\, todas disputan
+ do apenas quatro vagas cobiçadas\, Lizzy terá que superar seus próprios
+  limites\, assumir sua verdadeira identidade e provar que tem o que é pre
+ ciso para estrear e conquistar seu lugar nos palcos globais.\n\nIMDb: http
+ s://www.imdb.com/title/tt8992304/
+URL:https://www.imdb.com/title/tt8992304/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: K-Pop: O Debut
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1316999@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:🎬 Tangles
+DESCRIPTION:Gênero: Animação\, Drama\, Comédia\, História\nDuração: 
+ 1h42\n\nIMDb: https://www.imdb.com/title/tt22183852/
+URL:https://www.imdb.com/title/tt22183852/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Tangles
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1497464@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:🎬 Gatto
+DESCRIPTION:Gênero: Animação\, Comédia\, Crime\, Família\nDuração: 1
+ h38\n\nApós anos navegando pela supersticiosa cidade repleta de canais\, 
+ um gato preto chamado Nero começa a se questionar se viveu as vidas certa
+ s. Endividado com um chefe da máfia felina local\, ele se vê em um grand
+ e dilema e é forçado a construir uma amizade verdadeiramente inesperada 
+ que pode\, finalmente\, levá-lo ao seu propósito — a menos que Veneza 
+ leve a melhor sobre ele primeiro.\n\nIMDb: https://www.imdb.com/title/tt26
+ 443610/
+URL:https://www.imdb.com/title/tt26443610/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Gatto
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-615121@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:🎬 Thomas Crown - A Arte do Crime
+DESCRIPTION:Título original: The Thomas Crown Affair\nGênero: Crime\, Rom
+ ance\, Thriller\nDuração: 2h10\n\nIMDb: https://www.imdb.com/title/tt550
+ 0064/
+URL:https://www.imdb.com/title/tt5500064/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Thomas Crown - A Arte do Crime
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1125822@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:🎬 Amor Fora do Mapa
+DESCRIPTION:Título original: Eternal Return\nGênero: Romance\, Fantasia\n
+ Duração: 1h55\n\nSiga Cass. Ela atingiu um ponto pessoal de invulnerabil
+ idade emocional\, até conhecer Virgil. Junto com seu parceiro Malcolm\, e
+ les tentarão viajar no tempo para despertar o amor em Cass.\n\nIMDb: http
+ s://www.imdb.com/title/tt27725750/
+URL:https://www.imdb.com/title/tt27725750/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Amor Fora do Mapa
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1297467@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:🎬 O Exorcista: Mártires
+DESCRIPTION:Título original: The Exorcist: Martyrs\nGênero: Terror\n\nTre
+ ze anos após deter um notório assassino em série satânico\, uma polici
+ al investiga uma nova série de assassinatos ligados ao seu passado\, enqu
+ anto seu filho de 12 anos se torna alvo de uma força demoníaca aterroriz
+ ante.\n\nIMDb: https://www.imdb.com/title/tt32492552/
+URL:https://www.imdb.com/title/tt32492552/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: O Exorcista: Mártires
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1487395@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:🎬 The Chosen: Crucificação
+DESCRIPTION:Título original: The Chosen Crucifixion\nGênero: Drama\n\nIMD
+ b: https://www.imdb.com/title/tt42833482/
+URL:https://www.imdb.com/title/tt42833482/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: The Chosen: Crucificação
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-458896@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:🎬 O Rouxinol
+DESCRIPTION:Título original: The Nightingale\nGênero: Drama\n\nAs vidas d
+ e duas irmãs francesas (Elle Fanning e Dakota Fanning) são devastadas pe
+ la eclosão da Segunda Guerra Mundial.\n\nIMDb: https://www.imdb.com/title
+ /tt4540534/
+URL:https://www.imdb.com/title/tt4540534/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: O Rouxinol
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1401586@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:🎬 Sonic 4: O Filme
+DESCRIPTION:Título original: Sonic the Hedgehog 4\nGênero: Comédia\, Aç
+ ão\, Família\, Ficção científica\n\nSonic\, acompanhado por uma nova 
+ heroína chamada Amy\, enfrenta um novo inimigo tecnológico conhecido com
+ o Metal Sonic.\n\nIMDb: https://www.imdb.com/title/tt16744566/
+URL:https://www.imdb.com/title/tt16744566/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Sonic 4: O Filme
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1288438@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:🎬 Godzilla e Kong: Supernova
+DESCRIPTION:Título original: Godzilla x Kong: Supernova\nGênero: Ficção
+  científica\, Ação\, Aventura\nDuração: 1h53\n\nIMDb: https://www.imd
+ b.com/title/tt32561550/
+URL:https://www.imdb.com/title/tt32561550/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Godzilla e Kong: Supernova
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1718699@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:🎬 Interligados
+DESCRIPTION:Título original: Not Alone\nGênero: Animação\, Comédia\, F
+ amília\, Romance\, Ficção científica\n\nFran\, uma brilhante astrobot
+ ânica\, une forças com Joe para lançar o primeiro foguete movido a comb
+ ustível vegetal do mundo\, enquanto uma atração inesperada surge entre 
+ os dois. A missão toma um rumo caótico quando três pequenos alienígena
+ s em fuga de um atrapalhado oficial interplanetário se escondem na casa d
+ e Joe\, vendo na nave revolucionária de Fran sua única chance de voltar 
+ para casa.\n\nIMDb: https://www.imdb.com/title/tt43609247/
+URL:https://www.imdb.com/title/tt43609247/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Interligados
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1266643@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:🎬 Sede de Sangue
+DESCRIPTION:Título original: Day Drinker\nGênero: Ação\, Thriller\n\nUm
+ a bartender de iate particular conhece um passageiro misterioso. Logo\, el
+ es se veem envolvidos com uma figura do mundo do crime e conectados de man
+ eiras totalmente inesperadas.\n\nIMDb: https://www.imdb.com/title/tt187950
+ 88/
+URL:https://www.imdb.com/title/tt18795088/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Sede de Sangue
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1566920@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:🎬 劇場版 薬屋のひとりごと 亡妃の秘宝
+DESCRIPTION:Gênero: Animação\, Drama\, Mistério\nDuração: 1h59\n\nIMD
+ b: https://www.imdb.com/title/tt39110207/
+URL:https://www.imdb.com/title/tt39110207/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: 劇場版 薬屋のひとりごと 亡妃の秘
+ 宝
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1151265@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:🎬 Cloud Girl
+DESCRIPTION:Título original: La Fille dans les nuages\nGênero: Animação
+ \, Aventura\, Fantasia\nDuração: 1h28\n\nIMDb: https://www.imdb.com/titl
+ e/tt20259240/
+URL:https://www.imdb.com/title/tt20259240/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Cloud Girl
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1397972@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:🎬 Pânico Calculado
+DESCRIPTION:Título original: Panic Carefully\nGênero: Crime\, Thriller\n\
+ nUm ciberterrorista mascarado ataca a elite financeira e instituições ec
+ onômicas para abalar a economia global\, conquistando a simpatia de parte
+  do público como uma espécie de justiceiro social em meio a um crescente
+  clima de paranoia. Para detê-lo\, Noah e uma equipe de especialistas mer
+ gulham em um perigoso jogo psicológico ao recorrerem à ajuda de Dev.\n\n
+ IMDb: https://www.imdb.com/title/tt34900169/
+URL:https://www.imdb.com/title/tt34900169/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Pânico Calculado
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1306322@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:🎬 S.O.S. Novo Louco no Espaço
+DESCRIPTION:Título original: Spaceballs: The New One\nGênero: Comédia\, 
+ Ficção científica\, Aventura\n\nIMDb: https://www.imdb.com/title/tt3265
+ 9463/
+URL:https://www.imdb.com/title/tt32659463/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: S.O.S. Novo Louco no Espaço
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1177369@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:🎬 A Lenda de Zelda
+DESCRIPTION:Título original: The Legend of Zelda\nGênero: Ação\, Aventu
+ ra\, Fantasia\n\nIMDb: https://www.imdb.com/title/tt29873948/
+URL:https://www.imdb.com/title/tt29873948/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: A Lenda de Zelda
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-532652@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:🎬 A Ressurreição de Cristo: Parte I
+DESCRIPTION:Título original: The Resurrection of the Christ: Part One\nGê
+ nero: Drama\n\nIMDb: https://www.imdb.com/title/tt5795232/
+URL:https://www.imdb.com/title/tt5795232/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: A Ressurreição de Cristo: Parte I
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1540936@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:🎬 Anything but Ghosts
+DESCRIPTION:Gênero: Terror\, Comédia\n\nDois vigaristas que operam um fal
+ so negócio de investigação paranormal são arrastados para um pesadelo 
+ aterrorizante após encontrarem uma entidade maligna real.\n\nIMDb: https:
+ //www.imdb.com/title/tt38120758/
+URL:https://www.imdb.com/title/tt38120758/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Anything but Ghosts
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1138528@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:🎬 Bad Fairies
+DESCRIPTION:Gênero: Aventura\, Animação\, Comédia\, Fantasia\, Família
+ \nDuração: 1h49\n\nIMDb: https://www.imdb.com/title/tt28018076/
+URL:https://www.imdb.com/title/tt28018076/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Bad Fairies
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1426957@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:🎬 O Homem Mais Solitário da Cidade
+DESCRIPTION:Título original: The Loneliest Man in Town\nGênero: Música\,
+  Drama\nDuração: 1h26\n\nO músico de blues Al Cook vive em um apartamen
+ to repleto de memórias. Lá fora\, o mundo segue em frente sem ele. Mas q
+ uando sua casa é destinada à demolição\, das ruínas de sua existênci
+ a\, um sonho há muito esquecido ressurge repentinamente.\n\nIMDb: https:/
+ /www.imdb.com/title/tt39382808/
+URL:https://www.imdb.com/title/tt39382808/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: O Homem Mais Solitário da Cidade
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1417668@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:🎬 Star Wars: Starfighter
+DESCRIPTION:Gênero: Ficção científica\, Aventura\, Ação\n\nIMDb: http
+ s://www.imdb.com/title/tt28069611/
+URL:https://www.imdb.com/title/tt28069611/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Star Wars: Starfighter
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1458319@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:🎬 Como Treinar o Seu Dragão 2
+DESCRIPTION:Título original: How to Train Your Dragon 2\nGênero: Fantasia
+ \, Família\, Ação\, Aventura\n\nDois anos depois de Soluço\, Banguela\
+ , Astrid e seus amigos unirem vikings e dragões\, a harmonia reina na ilh
+ a de Berk. O chefe Stoico\, o Imenso\, começa agora a preparar Soluço pa
+ ra liderar\, mesmo que o próprio Soluço não esteja muito seguro desse p
+ lano. Ele preferiria muito mais viajar pelo mundo com Banguela\, ajudando 
+ a resolver conflitos entre humanos e dragões além de Berk\, e esse objet
+ ivo o levará a uma descoberta que mudará sua vida.\n\nIMDb: https://www.
+ imdb.com/title/tt36416299/
+URL:https://www.imdb.com/title/tt36416299/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Como Treinar o Seu Dragão 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-911916@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270618
+SUMMARY:🎬 Homem-Aranha: Além do Aranhaverso
+DESCRIPTION:Título original: Spider-Man: Beyond the Spider-Verse\nGênero:
+  Animação\, Ação\, Aventura\, Ficção científica\n\nPerseguido pela 
+ Sociedade Aranha de Miguel O'Hara e traído por seus amigos\, Miles se vê
+  nos cantos mais sombrios do Aranhaverso\, em busca de um caminho de volta
+  para casa. Sabendo que sua família não apenas foi desestruturada\, mas 
+ também colocada em perigo por causa de sua missão\, Miles precisa correr
+  contra o tempo e viajar pelos lugares mais selvagens do espaço e do temp
+ o para lutar por tudo aquilo que mais ama e reunir novamente as pessoas qu
+ e são mais importantes para ele.\n\nIMDb: https://www.imdb.com/title/tt16
+ 360004/
+URL:https://www.imdb.com/title/tt16360004/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Homem-Aranha: Além do Aranhaverso
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1221973@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:🎬 Sem título Onze Homens e Um Segredo prequela
+DESCRIPTION:Título original: Untitled Ocean's Prequel\nGênero: Crime\nDur
+ ação: 2h20\n\nIMDb: https://www.imdb.com/title/tt20374502/
+URL:https://www.imdb.com/title/tt20374502/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Sem título Onze Homens e Um Segredo prequela
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-421892@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:🎬 Shrek 5
+DESCRIPTION:Gênero: Comédia\, Animação\, Fantasia\, Aventura\, Família
+ \n\nO próximo filme da franquia Shrek. Enredo não anunciado.\n\nIMDb: ht
+ tps://www.imdb.com/title/tt6113186/
+URL:https://www.imdb.com/title/tt6113186/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Shrek 5
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1523140@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:🎬 O Homem do Amanhã
+DESCRIPTION:Título original: Man of Tomorrow\nGênero: Ação\, Ficção c
+ ientífica\, Aventura\n\nSuperman e Lex Luthor se veem forçados a trabalh
+ ar juntos — até certo ponto — contra uma ameaça muito\, muito maior 
+ quando Brainiac escolhe a Terra como alvo.\n\nIMDb: https://www.imdb.com/t
+ itle/tt37833661/
+URL:https://www.imdb.com/title/tt37833661/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: O Homem do Amanhã
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1461519@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270723
+SUMMARY:🎬 Um Filme Minecraft: Ao Quadrado
+DESCRIPTION:Título original: A Minecraft Movie Squared\nGênero: Família\
+ , Fantasia\, Comédia\, Aventura\n\nIMDb: https://www.imdb.com/title/tt377
+ 88431/
+URL:https://www.imdb.com/title/tt37788431/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Um Filme Minecraft: Ao Quadrado
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1658611@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:🎬 The Comebacker
+DESCRIPTION:Gênero: Drama\n\nIMDb: https://www.imdb.com/title/tt41857193/
+URL:https://www.imdb.com/title/tt41857193/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: The Comebacker
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1324923@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:🎬 Um Lugar Silencioso - Parte III
+DESCRIPTION:Título original: A Quiet Place Part III\nGênero: Terror\, Fic
+ ção científica\, Thriller\n\nO terceiro filme da trilogia 'Um Lugar Sil
+ encioso'. Mais informações à serem anunciadas.\n\nIMDb: https://www.imd
+ b.com/title/tt36495786/
+URL:https://www.imdb.com/title/tt36495786/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Um Lugar Silencioso - Parte III
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1403836@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:🎬 Bluey: O Filme
+DESCRIPTION:Título original: The Bluey Movie\nGênero: Animação\, Famíl
+ ia\, Comédia\n\nIMDb: https://www.imdb.com/title/tt35050152/
+URL:https://www.imdb.com/title/tt35050152/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Bluey: O Filme
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1156621@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:🎬 As Tartarugas Ninja: Caos Mutante 2
+DESCRIPTION:Título original: Teenage Mutant Ninja Turtles: Mutant Mayhem 2
+ \nGênero: Ação\, Animação\, Comédia\, Família\, Ficção científic
+ a\n\nIMDb: https://www.imdb.com/title/tt31512072/
+URL:https://www.imdb.com/title/tt31512072/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: As Tartarugas Ninja: Caos Mutante 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1554353@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270903
+SUMMARY:🎬 Os Simpsons Contra o Futuro: O Filme
+DESCRIPTION:Título original: The Simpsons vs. the Future: The Movie\nGêne
+ ro: Animação\, Comédia\, Ficção científica\n\nIMDb: https://www.imdb
+ .com/title/tt38561132/
+URL:https://www.imdb.com/title/tt38561132/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Os Simpsons Contra o Futuro: O Filme
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1544162@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:🎬 Invocação do Mal: Primeira Comunhão
+DESCRIPTION:Título original: The Conjuring: First Communion\nGênero: Terr
+ or\n\nIMDb: https://www.imdb.com/title/tt38804736/
+URL:https://www.imdb.com/title/tt38804736/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Invocação do Mal: Primeira Comunhão
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1288211@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:🎬 The Great Beyond
+DESCRIPTION:Gênero: Drama\, Aventura\, Ação\n\nIMDb: https://www.imdb.co
+ m/title/tt33075482/
+URL:https://www.imdb.com/title/tt33075482/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: The Great Beyond
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1615938@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:🎬 The Haunting of Hotel Transylvania
+DESCRIPTION:Gênero: Animação\, Comédia\, Fantasia\, Mistério\, Famíli
+ a\n\nIMDb: https://www.imdb.com/title/tt43674934/
+URL:https://www.imdb.com/title/tt43674934/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: The Haunting of Hotel Transylvania
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1574840@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:🎬 The Mummy: Book of the Dead
+DESCRIPTION:Gênero: Aventura\, Fantasia\, Ação\n\nIMDb: https://www.imdb
+ .com/title/tt22408968/
+URL:https://www.imdb.com/title/tt22408968/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: The Mummy: Book of the Dead
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1024604@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+SUMMARY:🎬 Frozen III
+DESCRIPTION:Gênero: Aventura\, Animação\, Família\, Fantasia\, Comédia
+ \n\nA franquia está ganhando mais um filme.\n\nIMDb: https://www.imdb.com
+ /title/tt26680923/
+URL:https://www.imdb.com/title/tt26680923/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Frozen III
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1712303@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:🎬 Anjos da Lei 3
+DESCRIPTION:Título original: 24 Jump Street\nGênero: Comédia\, Ação\, 
+ Crime\n\nIMDb: https://www.imdb.com/title/tt32744352/
+URL:https://www.imdb.com/title/tt32744352/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Anjos da Lei 3
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1090869@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:🎬 O Senhor dos Anéis: A Caçada por Gollum
+DESCRIPTION:Título original: The Lord of the Rings: The Hunt for Gollum\nG
+ ênero: Fantasia\, Aventura\, Ação\n\nAragorn é incumbido de rastrear G
+ ollum para evitar que Sauron descubra o paradeiro do Anel.\n\nIMDb: https:
+ //www.imdb.com/title/tt32328070/
+URL:https://www.imdb.com/title/tt32328070/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: O Senhor dos Anéis: A Caçada por Gollum
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb-1003598@halexandre
+DTSTAMP:20261218T004736Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:🎬 Vingadores: Guerras Secretas
+DESCRIPTION:Título original: Avengers: Secret Wars\nGênero: Ficção cien
+ tífica\, Ação\, Aventura\n\nFuturo filme da fase 6 do Universo Cinemato
+ gráfico Marvel (UCM) que marcará o final da Saga do Multiverso. Informa
+ ções da história ainda não reveladas.\n\nIMDb: https://www.imdb.com/ti
+ tle/tt21361444/
+URL:https://www.imdb.com/title/tt21361444/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER;RELATED=START:PT10H
+ACTION:DISPLAY
+DESCRIPTION:Estreia hoje: Vingadores: Guerras Secretas
+END:VALARM
+END:VEVENT
+END:VCALENDAR
