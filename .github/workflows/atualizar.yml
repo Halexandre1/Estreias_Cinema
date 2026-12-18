@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,6 +31,12 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python gerar_calendario.py
+      - name: Guardar cópia (mantém a rotina ativa no GitHub)
+        run: |
+          git config user.name "HAlexandre Estreias"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/estreias.ics
+          git diff --cached --quiet || (git commit -m "Atualiza calendário de estreias" && git pull --rebase && git push)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
