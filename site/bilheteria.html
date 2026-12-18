@@ -175,7 +175,7 @@ let FILMES=[], DOLAR=null, MOEDA="USD", ANO="", ORD={col:"receita",dir:-1}, limi
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const PAISES={"United States of America":"EUA","United Kingdom":"Reino Unido","China":"China","Japan":"Japão","France":"França","Canada":"Canadá","Germany":"Alemanha","South Korea":"Coreia do Sul","India":"Índia","Brazil":"Brasil","Australia":"Austrália","New Zealand":"Nova Zelândia","Spain":"Espanha","Italy":"Itália","Mexico":"México","Hong Kong":"Hong Kong","Ireland":"Irlanda","Belgium":"Bélgica","Hungary":"Hungria","Czech Republic":"Rep. Tcheca","Morocco":"Marrocos","Taiwan":"Taiwan","Thailand":"Tailândia","Indonesia":"Indonésia","Turkey":"Turquia","Russia":"Rússia","Malta":"Malta","Iceland":"Islândia","Norway":"Noruega","Sweden":"Suécia","Denmark":"Dinamarca","Finland":"Finlândia","Poland":"Polônia","Argentina":"Argentina","Chile":"Chile","Colombia":"Colômbia","South Africa":"África do Sul","Netherlands":"Holanda","Switzerland":"Suíça","Austria":"Áustria","Saudi Arabia":"Arábia Saudita","United Arab Emirates":"Emirados Árabes"};
+const PAISES={"United States of America":"EUA","United States":"EUA","Hong Kong SAR China":"Hong Kong","Croatia":"Croácia","Nigeria":"Nigéria","Serbia":"Sérvia","Vietnam":"Vietnã","Philippines":"Filipinas","Egypt":"Egito","Greece":"Grécia","Portugal":"Portugal","Romania":"Romênia","Bulgaria":"Bulgária","Peru":"Peru","Pakistan":"Paquistão","Malaysia":"Malásia","Singapore":"Singapura","Luxembourg":"Luxemburgo","Ukraine":"Ucrânia","Lithuania":"Lituânia","Estonia":"Estônia","Latvia":"Letônia","Cyprus":"Chipre","Qatar":"Catar","Jordan":"Jordânia","Lebanon":"Líbano","Tunisia":"Tunísia","Kazakhstan":"Cazaquistão","United Kingdom":"Reino Unido","China":"China","Japan":"Japão","France":"França","Canada":"Canadá","Germany":"Alemanha","South Korea":"Coreia do Sul","India":"Índia","Brazil":"Brasil","Australia":"Austrália","New Zealand":"Nova Zelândia","Spain":"Espanha","Italy":"Itália","Mexico":"México","Hong Kong":"Hong Kong","Ireland":"Irlanda","Belgium":"Bélgica","Hungary":"Hungria","Czech Republic":"Rep. Tcheca","Morocco":"Marrocos","Taiwan":"Taiwan","Thailand":"Tailândia","Indonesia":"Indonésia","Turkey":"Turquia","Russia":"Rússia","Malta":"Malta","Iceland":"Islândia","Norway":"Noruega","Sweden":"Suécia","Denmark":"Dinamarca","Finland":"Finlândia","Poland":"Polônia","Argentina":"Argentina","Chile":"Chile","Colombia":"Colômbia","South Africa":"África do Sul","Netherlands":"Holanda","Switzerland":"Suíça","Austria":"Áustria","Saudi Arabia":"Arábia Saudita","United Arab Emirates":"Emirados Árabes"};
 const pais=p=>PAISES[p]||p;
 
 function conv(v){return MOEDA==="BRL"&&DOLAR?v*DOLAR.valor:v}
@@ -197,11 +197,11 @@ function moeda(m){
   MOEDA=m; $("m-usd").classList.toggle("on",m==="USD"); $("m-brl").classList.toggle("on",m==="BRL"); render();
 }
 
-function preencher(id,valores,rot=x=>x){
+function preencher(id,valores,rot=x=>x,minimo=1){
   const cont={}; valores.flat().forEach(v=>{if(v)cont[v]=(cont[v]||0)+1});
   const sel=$(id), atual=sel.value;
   sel.length=1;
-  Object.entries(cont).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,60)
+  Object.entries(cont).filter(([,n])=>n>=minimo).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,60)
     .forEach(([v,n])=>{const o=document.createElement("option");o.value=v;o.textContent=`${rot(v)} (${n})`;sel.appendChild(o)});
   sel.value=[...sel.options].some(o=>o.value===atual)?atual:"";
 }
@@ -218,7 +218,7 @@ function base(){return FILMES.filter(f=>ANO==="todos"||String(f.ano)===ANO)}
 function opcoes(){
   const b=base();
   preencher("f-genero",b.map(f=>f.generos));
-  preencher("f-estudio",b.map(f=>f.estudios));
+  preencher("f-estudio",b.map(f=>f.estudios),x=>x,2);
   preencher("f-pais",b.map(f=>f.paises),pais);
 }
 
