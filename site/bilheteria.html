@@ -153,6 +153,9 @@
   .acoes{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 22px}
   .video{margin:0 24px 18px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
   .video iframe{width:100%;height:100%;border:0}
+  .janela.larga{width:min(1180px,100%)}
+  .cmp-5 .cmp-tab th img{width:56px}
+  .cmp-5 .cmp-tab th,.cmp-5 .cmp-tab td{font-size:12.5px;padding:8px 7px}
   .cmp-grade{display:grid;gap:12px;padding:24px;padding-top:56px}
   .cmp-tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   .cmp-tab th,.cmp-tab td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:right;vertical-align:middle}
@@ -355,7 +358,8 @@ function preencher(id,valores,rot=x=>x,minimo=1){
   sel.length=1;
   Object.entries(cont).filter(([,n])=>n>=minimo).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,60)
     .forEach(([v,n])=>{const o=document.createElement("option");o.value=v;o.textContent=`${rot(v)} (${n})`;sel.appendChild(o)});
-  sel.value=[...sel.options].some(o=>o.value===atual)?atual:"";
+  if(atual&&![...sel.options].some(o=>o.value===atual)){const o=document.createElement("option");o.value=atual;o.textContent=`${rot(atual)} (0)`;sel.appendChild(o)}
+  sel.value=atual;
 }
 
 function anos(){
@@ -379,19 +383,25 @@ function rotuloPeriodo(){
   return `lançamentos de ${ANO}`;
 }
 function base(){return FILMES.filter(f=>ANO==="todos"||(ANO.startsWith("d")?Math.floor(f.ano/10)*10===+ANO.slice(1):String(f.ano)===ANO))}
+// filtra pelo período, busca e listas; "ignorar" deixa de fora um filtro
+// (assim cada lista mostra só o que existe nos filmes que sobraram pelos outros filtros)
+function filtrar(ignorar){
+  const q=$("q").value.trim(), g=$("f-genero").value, e=$("f-estudio").value, p=$("f-pais").value, o=$("f-orc").value;
+  const [omin,omax]=o?o.split("-").map(Number):[null,null];
+  return base().filter(f=>casa(f,q)&&(ignorar==="g"||!g||f.generos.includes(g))&&
+    (ignorar==="e"||!e||f.estudios.includes(e))&&(ignorar==="p"||!p||f.paises.includes(p))&&
+    (!o||(f.orcamento&&f.orcamento>=omin*1e6&&f.orcamento<omax*1e6)));
+}
 function opcoes(){
-  const b=base();
-  preencher("f-genero",b.map(f=>f.generos));
-  preencher("f-estudio",b.map(f=>f.estudios),x=>x,2);
-  preencher("f-pais",b.map(f=>f.paises),pais);
+  const be=filtrar("e");
+  preencher("f-genero",filtrar("g").map(f=>f.generos));
+  preencher("f-estudio",be.map(f=>f.estudios),x=>x,be.length>300?2:1);
+  preencher("f-pais",filtrar("p").map(f=>f.paises),pais);
 }
 
 function aplicar(){
-  const q=$("q").value.trim(), g=$("f-genero").value, e=$("f-estudio").value, p=$("f-pais").value, o=$("f-orc").value;
-  const [omin,omax]=o?o.split("-").map(Number):[null,null];
-  FILTRADOS=base().filter(f=>casa(f,q)&&(!g||f.generos.includes(g))&&
-    (!e||f.estudios.includes(e))&&(!p||f.paises.includes(p))&&
-    (!o||(f.orcamento&&f.orcamento>=omin*1e6&&f.orcamento<omax*1e6)));
+  opcoes();
+  FILTRADOS=filtrar();
   limite=50; render();
 }
 
@@ -570,7 +580,7 @@ async function carregarDetalhes(){
   try{DET=await fetch("detalhes.json",{cache:"no-store"}).then(r=>r.json())}catch(e){DET={}}
   return DET;
 }
-function abrirJanela(html){$("janela-corpo").innerHTML=html;$("fundo").classList.add("on");document.body.style.overflow="hidden";esconder()}
+function abrirJanela(html){$("janela-corpo").innerHTML=html;document.querySelector(".janela").classList.toggle("larga",html.includes("cmp-5"));$("fundo").classList.add("on");document.body.style.overflow="hidden";esconder()}
 function fechar(){$("fundo").classList.remove("on");$("janela-corpo").innerHTML="";document.body.style.overflow=""}
 addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
 async function abrirFilme(id){
@@ -619,15 +629,17 @@ async function abrirFilme(id){
 }
 
 // ================= comparar =================
+const MAX_CMP=5;
 function alternarCmp(id){
   if(CMP.includes(id)) CMP=CMP.filter(x=>x!==id);
-  else { if(CMP.length>=3) CMP.shift(); CMP.push(id); }
+  else { if(CMP.length>=MAX_CMP) CMP.shift(); CMP.push(id); }
   renderBandeja(); renderTabela();
 }
 function renderBandeja(){
   const b=$("bandeja"); b.classList.toggle("on",CMP.length>0);
   $("bandeja-sel").innerHTML=CMP.map(id=>{const f=FILMES.find(x=>x.id===id);return f?`<span>${esc(f.titulo)}</span>`:""}).join("")+
-    (CMP.length<2?'<span style="border:0;background:none;color:var(--sub)">escolha mais 1 ou 2 filmes</span>':"");
+    (CMP.length<2?'<span style="border:0;background:none;color:var(--sub)">escolha de 2 a ${MAX_CMP} filmes</span>':"")+
+    (CMP.length>=MAX_CMP?`<span style="border:0;background:none;color:var(--sub)">máximo de ${MAX_CMP}</span>`:"");
 }
 function abrirComparacao(){
   const fs=CMP.map(id=>FILMES.find(x=>x.id===id)).filter(Boolean);
@@ -648,7 +660,7 @@ function abrirComparacao(){
     const max=Math.max(...validos.map(v=>Math.abs(v)));
     const barra=["Bilheteria mundial","Lucro estimado","Orçamento"].includes(rot);
     return `<tr><td>${rot}</td>${vs.map(v=>`<td class="${melhorSentido&&v!=null&&validos.length>1&&v===alvo?"melhor":""}">${fmt?fmt(v):v}${barra&&v>0?`<div class="mini" style="width:${(v/max*100).toFixed(0)}%"></div>`:""}</td>`).join("")}</tr>`}).join("");
-  abrirJanela(`<div class="cmp-grade"><div class="tab-wrap"><table class="cmp-tab">
+  abrirJanela(`<div class="cmp-grade${fs.length>3?" cmp-5":""}"><div class="tab-wrap"><table class="cmp-tab">
     <thead><tr><th></th>${fs.map(f=>`<th>${f.poster?`<img src="https://image.tmdb.org/t/p/w154${esc(f.poster)}" alt="">`:""}<a href="#" onclick="abrirFilme(${f.id});return false">${esc(f.titulo)}</a></th>`).join("")}</tr></thead>
     <tbody>${corpo}<tr><td>Situação</td>${fs.map(f=>{const st=situacao(f);return `<td>${st?`<span class="sit ${st.c}">${st.t}</span>`:"—"}</td>`}).join("")}</tr></tbody></table></div>
     <p class="nota-an">Em amarelo, o melhor de cada linha. Lucro pela estimativa atual (estúdio ${Math.round(PARTE*100)}%, marketing ${Math.round(MKT*100)}%)${CORRIGIR?", valores corrigidos pela inflação":""}.</p></div>`);
