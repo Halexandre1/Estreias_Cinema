@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-18T16:51:37.067416+00:00",
+ "atualizado_em": "2026-12-18T22:08:48.009123+00:00",
  "filmes": [
   {
    "id": 1170608,
@@ -239,7 +239,7 @@
    "estreia": "2027-01-28",
    "sinopse": "Yuri Orlov, o traficante de armas mais famoso do mundo, descobre que tem um filho, Anton, que está tentando superar o pai ao montar um exército de mercenários para lutar nos conflitos do Oriente Médio dos Estados Unidos, desencadeando uma rivalidade entre pai e filho.",
    "generos": "Crime, Thriller, Drama",
-   "duracao": 0,
+   "duracao": 106,
    "imdb": "tt27706987",
    "popularidade": 5.0
   },
