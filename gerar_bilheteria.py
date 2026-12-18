@@ -20,6 +20,7 @@ PAGINAS_ANTIGOS = 2
 PAGINAS_TODOS_TEMPOS = 50    # top 1.000 de todos os tempos
 REVALIDAR_DIAS = 30          # filmes antigos: atualiza os dados a cada 30 dias
 SAIDA = "site/bilheteria.json"
+SAIDA_DET = "site/detalhes.json"   # sinopse, elenco, diretor e trailer (carregado só ao abrir um filme)
 
 
 def tmdb(caminho, **params):
@@ -92,7 +93,8 @@ def ids_discover(paginas, **filtro):
 
 
 def detalhes(fid):
-    d = tmdb(f"/movie/{fid}", append_to_response="release_dates")
+    d = tmdb(f"/movie/{fid}", append_to_response="release_dates,credits,videos",
+             include_video_language="pt,en,null")
     receita = int(d.get("revenue") or 0)
     orc = int(d.get("budget") or 0)
     estreia = d.get("release_date", "") or ""
@@ -114,7 +116,56 @@ def detalhes(fid):
         "duracao": int(d.get("runtime") or 0),
         "imdb": d.get("imdb_id") or "",
         "poster": d.get("poster_path") or "",
+        "_det": extras(d),
     }
+
+
+def extras(d):
+    cred = d.get("credits") or {}
+    diretor = [c["name"] for c in cred.get("crew", []) if c.get("job") == "Director"][:2]
+    elenco = [c["name"] for c in sorted(cred.get("cast", []), key=lambda c: c.get("order", 99))][:6]
+    videos = [v for v in (d.get("videos") or {}).get("results", []) if v.get("site") == "YouTube"]
+    videos.sort(key=lambda v: (v.get("type") != "Trailer", v.get("iso_639_1") != "pt", not v.get("official")))
+    sinopse = (d.get("overview") or "").strip()
+    return {"sinopse": sinopse[:600], "diretor": diretor, "elenco": elenco,
+            "trailer": videos[0]["key"] if videos else "", "tagline": (d.get("tagline") or "").strip()}
+
+
+# Índice de preços ao consumidor dos EUA (CPI-U, média anual) para corrigir pela inflação.
+# Valores de reserva (BLS); os anos mais recentes vêm da API do BLS quando ela responde.
+CPI_RESERVA = {1937: 14.4, 1939: 13.9, 1942: 16.3, 1950: 24.1, 1957: 28.1, 1961: 29.9, 1965: 31.5,
+               1967: 33.4, 1972: 41.8, 1973: 44.4, 1975: 53.8, 1976: 56.9, 1977: 60.6, 1978: 65.2,
+               1979: 72.6, 1980: 82.4, 1981: 90.9, 1982: 96.5, 1983: 99.6, 1984: 103.9, 1985: 107.6,
+               1986: 109.6, 1987: 113.6, 1988: 118.3, 1989: 124.0, 1990: 130.7, 1991: 136.2,
+               1992: 140.3, 1993: 144.5, 1994: 148.2, 1995: 152.4, 1996: 156.9, 1997: 160.5,
+               1998: 163.0, 1999: 166.6, 2000: 172.2, 2001: 177.1, 2002: 179.9, 2003: 184.0,
+               2004: 188.9, 2005: 195.3, 2006: 201.6, 2007: 207.342, 2008: 215.303, 2009: 214.537,
+               2010: 218.056, 2011: 224.939, 2012: 229.594, 2013: 232.957, 2014: 236.736,
+               2015: 237.017, 2016: 240.007, 2017: 245.120, 2018: 251.107, 2019: 255.657,
+               2020: 258.811, 2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689}
+
+
+def inflacao(ano_atual):
+    indices = {a: v for a, v in CPI_RESERVA.items()}
+    fonte = "tabela de reserva (BLS)"
+    try:
+        corpo = json.dumps({"seriesid": ["CUUR0000SA0"], "startyear": str(ano_atual - 9),
+                            "endyear": str(ano_atual)}).encode()
+        req = urllib.request.Request("https://api.bls.gov/publicAPI/v1/timeseries/data/", data=corpo,
+                                     headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            dados = json.load(r)
+        por_ano = {}
+        for x in dados["Results"]["series"][0]["data"]:
+            if x["period"].startswith("M") and x["period"] != "M13":
+                por_ano.setdefault(int(x["year"]), []).append(float(x["value"]))
+        for a, vals in por_ano.items():
+            indices[a] = round(sum(vals) / len(vals), 3)
+        fonte = "BLS (CPI-U dos EUA)"
+    except Exception as e:  # noqa: BLE001
+        print("Inflação: API do BLS indisponível, usando tabela de reserva:", e)
+    base = max(indices)
+    return {"base": base, "fonte": fonte, "indices": {str(a): v for a, v in sorted(indices.items())}}
 
 
 def main():
@@ -129,6 +180,12 @@ def main():
             cache = {x["id"]: x for x in json.load(f).get("filmes", [])}
     except Exception:  # noqa: BLE001
         cache = {}
+    try:
+        with open(SAIDA_DET, encoding="utf-8") as f:
+            det_cache = {int(k): v for k, v in json.load(f).items()}
+    except Exception:  # noqa: BLE001
+        det_cache = {}
+    detalhes_out = {}
 
     ids = []
     ids += ids_discover(PAGINAS_TODOS_TEMPOS)
@@ -144,11 +201,13 @@ def main():
     for fid in ids:
         c = cache.get(fid)
         recente = c and c.get("ano", 0) >= ano_atual - 1
-        if c and not recente and c.get("coletado_em", "") >= limite_cache:
+        if c and not recente and c.get("coletado_em", "") >= limite_cache and fid in det_cache:
             f = c
+            detalhes_out[fid] = det_cache[fid]
         else:
             try:
                 f = detalhes(fid)
+                detalhes_out[fid] = f.pop("_det")
                 f["coletado_em"] = hoje
                 buscados += 1
             except Exception as e:  # noqa: BLE001
@@ -156,6 +215,8 @@ def main():
                     print("Falhou", fid, e)
                     continue
                 f = c
+                if fid in det_cache:
+                    detalhes_out[fid] = det_cache[fid]
         if f["receita"] >= 1_000_000 and f["ano"]:
             filmes.append(f)
     print(buscados, "consultados no TMDB;", len(filmes), "com bilheteria")
@@ -165,12 +226,17 @@ def main():
     dados = {
         "atualizado_em": agora.strftime("%d/%m/%Y %H:%M"),
         "dolar": cotacao_dolar(),
+        "inflacao": inflacao(ano_atual),
         "filmes": filmes,
     }
     os.makedirs("site", exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, separators=(",", ":"))
-    print(len(filmes), "filmes gravados")
+    ids_ok = {f["id"] for f in filmes}
+    with open(SAIDA_DET, "w", encoding="utf-8") as f:
+        json.dump({str(k): v for k, v in detalhes_out.items() if k in ids_ok}, f,
+                  ensure_ascii=False, separators=(",", ":"))
+    print(len(filmes), "filmes gravados;", len(detalhes_out), "com detalhes; inflação:", dados["inflacao"]["fonte"])
 
 
 if __name__ == "__main__":

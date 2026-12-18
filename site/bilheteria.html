@@ -103,12 +103,73 @@
   .tip b{display:block;font-size:13.5px;margin-bottom:2px}
   .tip span{color:var(--sub)}
 
+  /* análises */
+  .abas-an{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .nota-an{color:var(--sub);font-size:12.5px;margin-top:8px}
+  .colunas{display:flex;align-items:flex-end;gap:3px;height:200px;padding-top:10px;position:relative}
+  .colunas .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;cursor:default;min-width:0}
+  .colunas .col i{display:block;width:100%;max-width:26px;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
+  .colunas .col.sel i{background:#ffd84a;outline:2px solid #fff3;outline-offset:1px}
+  .colunas.hover .col:not(:hover) i{background:var(--bar-dim)}
+  .eixo{display:flex;gap:3px;margin-top:4px}
+  .eixo span{flex:1;text-align:center;font-size:10.5px;color:var(--sub);min-width:0;overflow:hidden}
+  .barra .sub2{color:var(--sub);font-size:11.5px}
+
+  /* moeda/inflação */
+  .chaves{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  /* comparar */
+  td.cmp{width:30px;padding-right:0}
+  .ck{width:22px;height:22px;border-radius:6px;border:1.5px solid #555;background:none;color:#111;font-weight:800;font-size:13px;cursor:pointer;display:grid;place-items:center}
+  .ck.on{background:var(--acc);border-color:var(--acc)}
+  .ck:hover{border-color:var(--acc)}
+  .bandeja{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(140%);z-index:40;background:#1c1c1c;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s;max-width:94vw}
+  .bandeja.on{transform:translateX(-50%)}
+  .bandeja .sel{display:flex;gap:6px;flex-wrap:wrap}
+  .bandeja .sel span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .btn.acc{background:var(--acc);color:#111;border-color:var(--acc)}
+  .btn.acc:hover{background:#ffd84a;color:#111}
+
+  /* janela (card do filme / comparação) */
+  .fundo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;align-items:flex-start;justify-content:center;padding:40px 14px;overflow-y:auto}
+  .fundo.on{display:flex}
+  .janela{background:#121212;border:1px solid var(--line2);border-radius:18px;width:min(860px,100%);position:relative;overflow:hidden}
+  .fechar{position:absolute;top:10px;right:12px;background:rgba(0,0,0,.6);border:1px solid var(--line2);color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+  .ficha{display:grid;grid-template-columns:220px 1fr;gap:22px;padding:24px}
+  .ficha img{width:100%;border-radius:10px;background:#222;aspect-ratio:2/3;object-fit:cover}
+  .ficha h3{font-size:24px;line-height:1.15;padding-right:36px}
+  .ficha .orig{color:var(--sub);font-size:13.5px;margin-top:2px}
+  .ficha .tagline{font-style:italic;color:#cfcfcf;margin-top:10px}
+  .ficha .meta-f{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .ficha p.sin{color:#d6d6d6;font-size:14px;line-height:1.6}
+  .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px;margin-top:12px}
+  .ficha dt{color:var(--sub)}
+  .conta{margin:0 24px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .conta h4{font-size:14px;margin-bottom:8px}
+  .conta .l{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+  .conta .l:last-child{border-bottom:0}
+  .conta .l.tot{font-weight:700;font-size:15px;border-top:1px solid var(--line2);border-bottom:0;margin-top:4px;padding-top:10px}
+  .conta .l span{color:#cfcfcf}
+  .acoes{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 22px}
+  .video{margin:0 24px 18px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+  .video iframe{width:100%;height:100%;border:0}
+  .cmp-grade{display:grid;gap:12px;padding:24px;padding-top:56px}
+  .cmp-tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .cmp-tab th,.cmp-tab td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:right;vertical-align:middle}
+  .cmp-tab th{text-align:right;color:var(--txt);font-size:13.5px;position:static;background:none;cursor:default}
+  .cmp-tab td:first-child,.cmp-tab th:first-child{text-align:left;color:var(--sub);font-weight:400}
+  .cmp-tab img{width:60px;border-radius:6px;display:block;margin-left:auto;margin-bottom:6px}
+  .cmp-tab .melhor{color:var(--acc);font-weight:700}
+  .mini{height:6px;background:var(--bar);border-radius:0 3px 3px 0;margin-top:4px;margin-left:auto}
+
   footer{border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;text-align:center;padding:22px 16px;line-height:1.7}
   footer a{color:var(--txt)}
 
   @media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:860px){.filtros{position:static}}
   @media (max-width:640px){
+    .ficha{grid-template-columns:1fr}.ficha img{max-width:180px}
+    .bandeja{left:8px;right:8px;transform:translateY(140%);flex-wrap:wrap}.bandeja.on{transform:none}
     .barra{grid-template-columns:110px 1fr auto}
     .col-op{display:none}
     select{max-width:none;flex:1 1 40%}
@@ -123,9 +184,15 @@
       <h1>Bilheterias do <span>cinema</span></h1>
       <p class="sub">As maiores bilheterias do mundo, de todos os tempos até hoje, com filtros por período, gênero, estúdio e país. Atualizado sozinho todo dia.</p>
     </div>
-    <div class="moeda" role="group" aria-label="Moeda">
-      <button id="m-usd" class="on" onclick="moeda('USD')">US$</button>
-      <button id="m-brl" onclick="moeda('BRL')">R$</button>
+    <div class="chaves">
+      <div class="moeda" role="group" aria-label="Valores">
+        <button id="i-epoca" class="on" onclick="inflacao(false)" title="Valores da época do lançamento">Valor da época</button>
+        <button id="i-hoje" onclick="inflacao(true)">Corrigido</button>
+      </div>
+      <div class="moeda" role="group" aria-label="Moeda">
+        <button id="m-usd" class="on" onclick="moeda('USD')">US$</button>
+        <button id="m-brl" onclick="moeda('BRL')">R$</button>
+      </div>
     </div>
   </div>
 </header>
@@ -156,6 +223,17 @@
   <section class="bloco">
     <h2>Top 10 em bilheteria mundial <span id="top-sub"></span></h2>
     <div class="barras" id="barras"></div>
+  </section>
+
+  <section class="bloco">
+    <h2>Análises <span id="an-sub"></span></h2>
+    <div class="abas-an" id="abas-an">
+      <button class="chip on" data-v="ano">Bilheteria por ano</button>
+      <button class="chip" data-v="estudio">Estúdios</button>
+      <button class="chip" data-v="genero">Gêneros que dão lucro</button>
+    </div>
+    <div id="analise"></div>
+    <p class="nota-an" id="nota-an"></p>
   </section>
 
   <section class="bloco">
@@ -190,15 +268,28 @@
 
 <div class="tip" id="tip"></div>
 
+<div class="bandeja" id="bandeja">
+  <div class="sel" id="bandeja-sel"></div>
+  <button class="btn acc" onclick="abrirComparacao()">Comparar</button>
+  <button class="btn" onclick="CMP=[];renderBandeja();renderTabela()">Limpar</button>
+</div>
+
+<div class="fundo" id="fundo" onclick="if(event.target===this)fechar()">
+  <div class="janela" role="dialog" aria-modal="true">
+    <button class="fechar" onclick="fechar()" aria-label="Fechar">×</button>
+    <div id="janela-corpo"></div>
+  </div>
+</div>
+
 <footer>
   Feito por HAlexandre · <a href="https://www.linkedin.com/in/herbert-lemos/" target="_blank" rel="noopener">LinkedIn</a><br>
   <span id="atualizado"></span><br>
   Dados de filmes e bilheteria: TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.<br>
-  Os valores são aproximados, sem correção pela inflação, e podem diferir de fontes oficiais. Lucro estimado = parte do estúdio na bilheteria − orçamento − marketing, pela regra de mercado ajustável acima da tabela. Não inclui streaming, TV, produtos licenciados, incentivos fiscais nem participações de elenco: é uma estimativa, não o resultado contábil real.
+  Os valores são aproximados e podem diferir de fontes oficiais. "Corrigido" atualiza os valores pela inflação dos EUA (índice CPI-U) até o ano mais recente disponível. Lucro estimado = parte do estúdio na bilheteria − orçamento − marketing, pela regra de mercado ajustável acima da tabela. Não inclui streaming, TV, produtos licenciados, incentivos fiscais nem participações de elenco: é uma estimativa, não o resultado contábil real.
 </footer>
 
 <script>
-let FILMES=[], DOLAR=null, MOEDA="USD", ANO="", ORD={col:"receita",dir:-1}, limite=50, FILTRADOS=[];
+let FILMES=[], DOLAR=null, MOEDA="USD", ANO="", ORD={col:"receita",dir:-1}, limite=50, FILTRADOS=[], INF=null, CORRIGIR=false, DET=null, CMP=[], VISAO="ano";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -305,7 +396,7 @@ function aplicar(){
 
 function limpar(){$("q").value="";["f-genero","f-estudio","f-pais","f-orc"].forEach(i=>$(i).value="");aplicar()}
 
-function render(){renderKpis();renderBarras();renderTabela()}
+function render(){renderKpis();renderBarras();renderAnalise();renderTabela();renderBandeja()}
 
 function renderKpis(){
   const f=FILTRADOS, total=f.reduce((s,x)=>s+x.receita,0);
@@ -329,7 +420,7 @@ function renderBarras(){
   if(!top.length){$("barras").innerHTML='<div class="vazio">Nenhum filme com esses filtros.</div>';return}
   const max=top[0].receita;
   $("barras").innerHTML=top.map((f,i)=>`
-    <div class="barra" data-i="${FILMES.indexOf(f)}">
+    <div class="barra" data-i="${FILMES.indexOf(f)}" onclick="abrirFilme(${f.id})" style="cursor:pointer">
       <span class="nome">${i+1}. ${esc(f.titulo)}</span>
       <span class="trilho"><span class="cheio" style="width:${(f.receita/max*100).toFixed(1)}%;display:block"></span></span>
       <span class="valor">${din(f.receita,1)}</span>
@@ -356,6 +447,7 @@ function mostrar(ev,f){
 function esconder(){$("tip").style.opacity=0}
 
 const COLS=[
+  {id:"cmp",rot:"",ord:false},
   {id:"rank",rot:"#",num:false,ord:false},
   {id:"titulo",rot:"Filme",ord:true},
   {id:"estreia",rot:"Estreia (BR)",ord:true,cls:"col-op"},
@@ -378,13 +470,14 @@ function renderTabela(){
     ORD=ORD.col===c.id?{col:c.id,dir:-ORD.dir}:{col:c.id,dir:(c.id==="titulo"?1:-1)}; renderTabela();}});
   const lista=[...FILTRADOS].sort((a,b)=>{const x=valorOrd(a,ORD.col),y=valorOrd(b,ORD.col);return (x>y?1:x<y?-1:0)*ORD.dir});
   const porReceita=[...FILTRADOS].sort((a,b)=>b.receita-a.receita);
-  if(!lista.length){$("corpo").innerHTML=`<tr><td colspan="10" class="vazio">Nenhum filme com esses filtros.</td></tr>`}
+  if(!lista.length){$("corpo").innerHTML=`<tr><td colspan="11" class="vazio">Nenhum filme com esses filtros.</td></tr>`}
   else $("corpo").innerHTML=lista.slice(0,limite).map(f=>{
-    const l=lucro(f), r=retorno(f), link=f.imdb?`https://www.imdb.com/title/${f.imdb}/`:`https://www.themoviedb.org/movie/${f.id}`;
+    const l=lucro(f), r=retorno(f);
     return `<tr>
+      <td class="cmp"><button class="ck${CMP.includes(f.id)?" on":""}" title="Comparar" aria-label="Comparar ${esc(f.titulo)}" onclick="alternarCmp(${f.id})">${CMP.includes(f.id)?"✓":""}</button></td>
       <td class="rank">${porReceita.indexOf(f)+1}</td>
       <td><div class="filme">${f.poster?`<img loading="lazy" src="https://image.tmdb.org/t/p/w92${esc(f.poster)}" alt="">`:'<span class="ph"></span>'}
-        <div><b><a href="${esc(link)}" target="_blank" rel="noopener">${esc(f.titulo)}</a></b>${f.original&&f.original!==f.titulo?`<small>${esc(f.original)}</small>`:""}</div></div></td>
+        <div><b><a href="#" onclick="abrirFilme(${f.id});return false">${esc(f.titulo)}</a></b>${f.original&&f.original!==f.titulo?`<small>${esc(f.original)}</small>`:""}</div></div></td>
       <td class="col-op">${dataBR(f.estreia_br||f.estreia)}</td>
       <td class="num"><b>${din(f.receita,1)}</b></td>
       <td class="num col-op">${f.orcamento?din(f.orcamento,1):'<span class="cinza">—</span>'}</td>
@@ -398,6 +491,168 @@ function renderTabela(){
   $("mais").hidden=limite>=lista.length;
 }
 
+
+// ================= inflação =================
+function fatorInf(ano){
+  if(!INF) return 1;
+  const idx=INF.indices, anos=Object.keys(idx).map(Number).sort((a,b)=>a-b);
+  let a=anos.filter(x=>x<=ano).pop() ?? anos[0];
+  return idx[INF.base]/idx[a];
+}
+function inflacao(on){
+  if(on&&!INF) return;
+  CORRIGIR=on;
+  FILMES.forEach(f=>{const k=on?fatorInf(f.ano):1; f.receita=Math.round(f.r0*k); f.orcamento=Math.round(f.o0*k)});
+  $("i-epoca").classList.toggle("on",!on); $("i-hoje").classList.toggle("on",on);
+  render();
+}
+
+// ================= análises =================
+document.querySelectorAll("#abas-an .chip").forEach(b=>b.onclick=()=>{VISAO=b.dataset.v;document.querySelectorAll("#abas-an .chip").forEach(x=>x.classList.toggle("on",x===b));renderAnalise()});
+function filtrosSemPeriodo(){
+  const q=$("q").value.trim(), g=$("f-genero").value, e=$("f-estudio").value, p=$("f-pais").value;
+  return FILMES.filter(f=>casa(f,q)&&(!g||f.generos.includes(g))&&(!e||f.estudios.includes(e))&&(!p||f.paises.includes(p)));
+}
+function barrasH(itens,rotValor){
+  if(!itens.length) return '<div class="vazio">Sem dados suficientes com esses filtros.</div>';
+  const max=Math.max(...itens.map(x=>x.v));
+  return `<div class="barras" id="an-barras">${itens.map((x,i)=>`
+    <div class="barra" data-i="${i}"><span class="nome" title="${esc(x.nome)}">${esc(x.nome)}</span>
+      <span class="trilho"><span class="cheio" style="width:${(Math.max(x.v,0)/max*100).toFixed(1)}%;display:block"></span></span>
+      <span class="valor">${rotValor(x)}</span></div>`).join("")}</div>`;
+}
+function ligarHover(id,dados,html){
+  const el=$(id); if(!el) return;
+  el.querySelectorAll("[data-i]").forEach(b=>{
+    b.onmouseenter=()=>el.classList.add("hover");
+    b.onmouseleave=()=>{el.classList.remove("hover");esconder()};
+    b.onmousemove=ev=>{const t=$("tip");t.innerHTML=html(dados[+b.dataset.i]);t.style.opacity=1;
+      t.style.left=Math.min(ev.clientX+14,innerWidth-t.offsetWidth-10)+"px";t.style.top=Math.min(ev.clientY+14,innerHeight-t.offsetHeight-10)+"px"};
+  });
+}
+function renderAnalise(){
+  const el=$("analise"), nota=$("nota-an");
+  if(VISAO==="ano"){
+    $("an-sub").textContent="soma do top 10 de cada ano";
+    const por={}; filtrosSemPeriodo().forEach(f=>{(por[f.ano]=por[f.ano]||[]).push(f)});
+    const anos=Object.keys(por).map(Number).filter(a=>a>=1975).sort((a,b)=>a-b);
+    const dados=anos.map(a=>{const t=por[a].sort((x,y)=>y.receita-x.receita).slice(0,10);return{ano:a,v:t.reduce((s,f)=>s+f.receita,0),top:t[0],n:t.length}});
+    if(!dados.length){el.innerHTML='<div class="vazio">Sem dados com esses filtros.</div>';nota.textContent="";return}
+    const max=Math.max(...dados.map(d=>d.v)), sel=ANO.startsWith("d")?null:+ANO;
+    const dec=ANO.startsWith("d")?+ANO.slice(1):null;
+    el.innerHTML=`<div class="colunas" id="an-col">${dados.map((d,i)=>`<div class="col${d.ano===sel||(dec&&Math.floor(d.ano/10)*10===dec)?" sel":""}" data-i="${i}"><i style="height:${(d.v/max*100).toFixed(1)}%"></i></div>`).join("")}</div>
+      <div class="eixo">${dados.map(d=>`<span>${d.ano%5===0||d.ano===dados[dados.length-1].ano?"’"+String(d.ano).slice(2):""}</span>`).join("")}</div>`;
+    ligarHover("an-col",dados,d=>`<b>${d.ano}</b><span>Top ${d.n} somado:</span> ${din(d.v)}<br><span>Maior:</span> ${esc(d.top.titulo)} (${din(d.top.receita,1)})`);
+    el.querySelectorAll("[data-i]").forEach(c=>c.onclick=()=>{ANO=String(dados[+c.dataset.i].ano);anos_();});
+    nota.textContent=`Clique numa coluna para ver o ano. ${CORRIGIR?"Valores corrigidos pela inflação.":"Valores da época: os anos recentes ficam naturalmente maiores; use \"Corrigido\" para comparar de forma justa."}`;
+  } else if(VISAO==="estudio"){
+    $("an-sub").textContent=rotuloPeriodo();
+    const por={}; FILTRADOS.forEach(f=>f.estudios.forEach(e=>{const o=(por[e]=por[e]||{nome:e,v:0,n:0,l:0});o.v+=f.receita;o.n++;if(lucro(f)!=null)o.l+=lucro(f)}));
+    const itens=Object.values(por).sort((a,b)=>b.v-a.v).slice(0,12);
+    el.innerHTML=barrasH(itens,x=>`${din(x.v,1)} <span class="sub2">· ${x.n} ${x.n>1?"filmes":"filme"}</span>`);
+    ligarHover("an-barras",itens,x=>`<b>${esc(x.nome)}</b><span>Bilheteria somada:</span> ${din(x.v)}<br><span>Filmes:</span> ${x.n}<br><span>Lucro estimado somado:</span> ${din(x.l)}`);
+    nota.textContent="Produtoras que aparecem nos créditos de cada filme (um filme pode ter várias). Mostra as 12 maiores no período e filtros escolhidos.";
+  } else {
+    $("an-sub").textContent=rotuloPeriodo();
+    const por={}; FILTRADOS.filter(f=>f.orcamento&&situacao(f)?.t!=="▶ Em cartaz").forEach(f=>f.generos.forEach(g=>{const o=(por[g]=por[g]||{nome:g,n:0,ok:0,l:0});o.n++;if(lucro(f)>0)o.ok++;o.l+=lucro(f)}));
+    const itens=Object.values(por).filter(x=>x.n>=3).map(x=>({...x,v:x.ok/x.n*100})).sort((a,b)=>b.v-a.v);
+    el.innerHTML=barrasH(itens,x=>`${Math.round(x.v)}% <span class="sub2">· ${x.n} filmes</span>`);
+    ligarHover("an-barras",itens,x=>`<b>${esc(x.nome)}</b><span>No lucro:</span> ${x.ok} de ${x.n} filmes<br><span>Lucro médio estimado:</span> ${din(x.l/x.n)}`);
+    nota.textContent=`Porcentagem de filmes de cada gênero que deram lucro, pela estimativa atual (estúdio ${Math.round(PARTE*100)}%, marketing ${Math.round(MKT*100)}%). Só gêneros com 3 filmes ou mais.`;
+  }
+}
+function anos_(){anos();opcoes();aplicar();scrollTo({top:0,behavior:"smooth"})}
+
+// ================= card do filme =================
+async function carregarDetalhes(){
+  if(DET) return DET;
+  try{DET=await fetch("detalhes.json",{cache:"no-store"}).then(r=>r.json())}catch(e){DET={}}
+  return DET;
+}
+function abrirJanela(html){$("janela-corpo").innerHTML=html;$("fundo").classList.add("on");document.body.style.overflow="hidden";esconder()}
+function fechar(){$("fundo").classList.remove("on");$("janela-corpo").innerHTML="";document.body.style.overflow=""}
+addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
+async function abrirFilme(id){
+  const f=FILMES.find(x=>x.id===id); if(!f) return;
+  abrirJanela('<div class="vazio">Carregando…</div>');
+  const d=(await carregarDetalhes())[id]||{};
+  const st=situacao(f), l=lucro(f), parte=f.receita*PARTE;
+  const imdb=f.imdb?`https://www.imdb.com/title/${f.imdb}/`:"";
+  const h=f.duracao?`${Math.floor(f.duracao/60)}h${String(f.duracao%60).padStart(2,"0")}`:"";
+  abrirJanela(`
+    <div class="ficha">
+      ${f.poster?`<img src="https://image.tmdb.org/t/p/w342${esc(f.poster)}" alt="Pôster de ${esc(f.titulo)}">`:'<span class="ph" style="width:100%;aspect-ratio:2/3;border-radius:10px;display:block;background:#222"></span>'}
+      <div>
+        <h3>${esc(f.titulo)}</h3>
+        ${f.original&&f.original!==f.titulo?`<div class="orig">${esc(f.original)}</div>`:""}
+        ${d.tagline?`<div class="tagline">“${esc(d.tagline)}”</div>`:""}
+        <div class="meta-f">${[f.ano,h,f.nota?"★ "+f.nota.toLocaleString("pt-BR",{minimumFractionDigits:1}):""].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}${f.generos.map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
+        ${d.sinopse?`<p class="sin">${esc(d.sinopse)}</p>`:""}
+        <dl>
+          ${d.diretor?.length?`<dt>Direção</dt><dd>${esc(d.diretor.join(", "))}</dd>`:""}
+          ${d.elenco?.length?`<dt>Elenco</dt><dd>${esc(d.elenco.join(", "))}</dd>`:""}
+          <dt>Estreia no Brasil</dt><dd>${dataBR(f.estreia_br||f.estreia)}</dd>
+          ${f.estudios.length?`<dt>Produção</dt><dd>${esc(f.estudios.join(", "))}</dd>`:""}
+          ${f.paises.length?`<dt>País</dt><dd>${esc(f.paises.map(pais).join(", "))}</dd>`:""}
+        </dl>
+      </div>
+    </div>
+    ${d.trailer?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.trailer)}" title="Trailer" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:""}
+    <div class="conta">
+      <h4>Conta do lucro estimado ${CORRIGIR?"(valores corrigidos pela inflação)":""}</h4>
+      <div class="l"><span>Bilheteria mundial</span><b>${din(f.receita)}</b></div>
+      ${f.orcamento?`
+      <div class="l"><span>Parte do estúdio (${Math.round(PARTE*100)}%)</span><b>${din(parte)}</b></div>
+      <div class="l"><span>− Orçamento de produção</span><b>${din(f.orcamento)}</b></div>
+      <div class="l"><span>− Marketing (${Math.round(MKT*100)}% do orçamento)</span><b>${din(f.orcamento*MKT)}</b></div>
+      <div class="l tot"><span>= Lucro estimado</span><b class="${l>=0?"pos":"neg"}">${din(l)}</b></div>
+      <div class="l"><span>Bilheteria para empatar</span><b>${din(equilibrio(f))}</b></div>
+      <div class="l"><span>Situação</span><b>${st?`<span class="sit ${st.c}">${st.t}</span>`:"—"}</b></div>`
+      :`<div class="l"><span>Orçamento</span><b class="cinza">não informado: não dá para estimar o lucro</b></div>`}
+    </div>
+    <div class="acoes">
+      <button class="btn acc" onclick="alternarCmp(${f.id});fechar()">${CMP.includes(f.id)?"Tirar da comparação":"Comparar com outro filme"}</button>
+      ${imdb?`<a class="btn" href="${imdb}" target="_blank" rel="noopener">Ver no IMDb ↗</a>`:""}
+      <a class="btn" href="https://www.themoviedb.org/movie/${f.id}" target="_blank" rel="noopener">Ver no TMDB ↗</a>
+    </div>`);
+}
+
+// ================= comparar =================
+function alternarCmp(id){
+  if(CMP.includes(id)) CMP=CMP.filter(x=>x!==id);
+  else { if(CMP.length>=3) CMP.shift(); CMP.push(id); }
+  renderBandeja(); renderTabela();
+}
+function renderBandeja(){
+  const b=$("bandeja"); b.classList.toggle("on",CMP.length>0);
+  $("bandeja-sel").innerHTML=CMP.map(id=>{const f=FILMES.find(x=>x.id===id);return f?`<span>${esc(f.titulo)}</span>`:""}).join("")+
+    (CMP.length<2?'<span style="border:0;background:none;color:var(--sub)">escolha mais 1 ou 2 filmes</span>':"");
+}
+function abrirComparacao(){
+  const fs=CMP.map(id=>FILMES.find(x=>x.id===id)).filter(Boolean);
+  if(fs.length<2){alert("Marque pelo menos 2 filmes na tabela para comparar.");return}
+  const linhas=[
+    ["Ano",f=>f.ano,null],
+    ["Bilheteria mundial",f=>f.receita,v=>din(v,1),1],
+    ["Orçamento",f=>f.orcamento||null,v=>din(v,1),-1],
+    ["Lucro estimado",f=>lucro(f),v=>v==null?"—":din(v,1),1],
+    ["Retorno sobre o orçamento",f=>retorno(f),v=>v==null?"—":v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"×",1],
+    ["Bilheteria para empatar",f=>equilibrio(f),v=>v==null?"—":din(v,1),-1],
+    ["Nota (TMDB)",f=>f.nota||null,v=>v==null?"—":v.toLocaleString("pt-BR",{minimumFractionDigits:1}),1],
+    ["Duração",f=>f.duracao||null,v=>v==null?"—":`${Math.floor(v/60)}h${String(v%60).padStart(2,"0")}`,0],
+  ];
+  const corpo=linhas.map(([rot,val,fmt,melhorSentido])=>{
+    const vs=fs.map(val), validos=vs.filter(v=>v!=null);
+    const alvo=melhorSentido===1?Math.max(...validos):melhorSentido===-1?Math.min(...validos):null;
+    const max=Math.max(...validos.map(v=>Math.abs(v)));
+    const barra=["Bilheteria mundial","Lucro estimado","Orçamento"].includes(rot);
+    return `<tr><td>${rot}</td>${vs.map(v=>`<td class="${melhorSentido&&v!=null&&validos.length>1&&v===alvo?"melhor":""}">${fmt?fmt(v):v}${barra&&v>0?`<div class="mini" style="width:${(v/max*100).toFixed(0)}%"></div>`:""}</td>`).join("")}</tr>`}).join("");
+  abrirJanela(`<div class="cmp-grade"><div class="tab-wrap"><table class="cmp-tab">
+    <thead><tr><th></th>${fs.map(f=>`<th>${f.poster?`<img src="https://image.tmdb.org/t/p/w154${esc(f.poster)}" alt="">`:""}<a href="#" onclick="abrirFilme(${f.id});return false">${esc(f.titulo)}</a></th>`).join("")}</tr></thead>
+    <tbody>${corpo}<tr><td>Situação</td>${fs.map(f=>{const st=situacao(f);return `<td>${st?`<span class="sit ${st.c}">${st.t}</span>`:"—"}</td>`}).join("")}</tr></tbody></table></div>
+    <p class="nota-an">Em amarelo, o melhor de cada linha. Lucro pela estimativa atual (estúdio ${Math.round(PARTE*100)}%, marketing ${Math.round(MKT*100)}%)${CORRIGIR?", valores corrigidos pela inflação":""}.</p></div>`);
+}
+
 function exportar(){
   const linhas=[["Posição","Filme","Título original","Ano","Estreia no Brasil","Bilheteria mundial (US$)","Orçamento (US$)",`Lucro estimado (US$) [estúdio ${Math.round(PARTE*100)}%, marketing ${Math.round(MKT*100)}%]`,"Bilheteria para empatar (US$)","Situação","Retorno (x)","Nota","Gêneros","Estúdios","Países","IMDb"]];
   [...FILTRADOS].sort((a,b)=>b.receita-a.receita).forEach((f,i)=>linhas.push([i+1,f.titulo,f.original,f.ano,dataBR(f.estreia_br||f.estreia),f.receita,f.orcamento||"",lucro(f)!=null?Math.round(lucro(f)):"",equilibrio(f)?Math.round(equilibrio(f)):"",situacao(f)?.t.replace(/^\S+ /,"")||"",
@@ -408,7 +663,10 @@ function exportar(){
 }
 
 fetch("bilheteria.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
-  FILMES=d.filmes||[]; DOLAR=d.dolar;
+  FILMES=d.filmes||[]; DOLAR=d.dolar; INF=d.inflacao||null;
+  FILMES.forEach(f=>{f.r0=f.receita;f.o0=f.orcamento});
+  if(!INF){$("i-hoje").disabled=true;$("i-hoje").title="Índice de inflação indisponível"}
+  else $("i-hoje").title=`Valores corrigidos pela inflação dos EUA até ${INF.base}`, $("i-hoje").textContent=`Corrigido (${INF.base})`;
   if(!DOLAR){$("m-brl").disabled=true;$("m-brl").title="Cotação indisponível hoje"}
   else $("m-brl").title=`Cotação usada: R$ ${DOLAR.valor.toLocaleString("pt-BR",{minimumFractionDigits:2})}`;
   $("atualizado").textContent=`Atualizado em ${d.atualizado_em}`+(DOLAR?` · dólar a R$ ${DOLAR.valor.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})} (${DOLAR.fonte||"cotação do dia"})`:"");
