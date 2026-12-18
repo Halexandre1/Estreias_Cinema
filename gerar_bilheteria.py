@@ -45,16 +45,36 @@ def estreia_br(d):
     return ""
 
 
+def _json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
 def cotacao_dolar():
-    try:
-        req = urllib.request.Request("https://economia.awesomeapi.com.br/json/last/USD-BRL",
-                                     headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            d = json.load(r)["USDBRL"]
-        return {"valor": round(float(d["bid"]), 4), "data": d.get("create_date", "")[:10]}
-    except Exception as e:  # noqa: BLE001
-        print("Cotação do dólar indisponível:", e)
-        return None
+    """Dólar comercial: tenta o Banco Central (PTAX), depois outras fontes públicas."""
+    hoje = dt.date.today()
+    ini = (hoje - dt.timedelta(days=10)).strftime("%m-%d-%Y")
+    fontes = [
+        ("Banco Central (PTAX)",
+         "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo("
+         f"dataInicial=@i,dataFinalCotacao=@f)?@i='{ini}'&@f='{hoje:%m-%d-%Y}'&$format=json&$orderby=dataHoraCotacao%20desc&$top=1",
+         lambda d: (d["value"][0]["cotacaoVenda"], d["value"][0]["dataHoraCotacao"][:10])),
+        ("AwesomeAPI", "https://economia.awesomeapi.com.br/json/last/USD-BRL",
+         lambda d: (float(d["USDBRL"]["bid"]), d["USDBRL"]["create_date"][:10])),
+        ("Frankfurter (BCE)", "https://api.frankfurter.app/latest?from=USD&to=BRL",
+         lambda d: (d["rates"]["BRL"], d["date"])),
+        ("ExchangeRate-API", "https://open.er-api.com/v6/latest/USD",
+         lambda d: (d["rates"]["BRL"], d.get("time_last_update_utc", "")[:16])),
+    ]
+    for nome, url, ler in fontes:
+        try:
+            valor, data = ler(_json(url))
+            print("Dólar via", nome, valor)
+            return {"valor": round(float(valor), 4), "data": data, "fonte": nome}
+        except Exception as e:  # noqa: BLE001
+            print("Dólar:", nome, "falhou:", e)
+    return None
 
 
 def main():

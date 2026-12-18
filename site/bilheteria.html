@@ -332,7 +332,7 @@ fetch("bilheteria.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   FILMES=d.filmes||[]; DOLAR=d.dolar;
   if(!DOLAR){$("m-brl").disabled=true;$("m-brl").title="Cotação indisponível hoje"}
   else $("m-brl").title=`Cotação usada: R$ ${DOLAR.valor.toLocaleString("pt-BR",{minimumFractionDigits:2})}`;
-  $("atualizado").textContent=`Atualizado em ${d.atualizado_em}`+(DOLAR?` · dólar a R$ ${DOLAR.valor.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}`:"");
+  $("atualizado").textContent=`Atualizado em ${d.atualizado_em}`+(DOLAR?` · dólar a R$ ${DOLAR.valor.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})} (${DOLAR.fonte||"cotação do dia"})`:"");
   anos(); opcoes(); aplicar();
 }).catch(()=>{$("kpis").innerHTML='<div class="vazio" style="grid-column:1/-1">Não consegui carregar os dados agora. Tente de novo em instantes.</div>'});
 </script>
