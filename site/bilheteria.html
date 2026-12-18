@@ -638,7 +638,7 @@ function alternarCmp(id){
 function renderBandeja(){
   const b=$("bandeja"); b.classList.toggle("on",CMP.length>0);
   $("bandeja-sel").innerHTML=CMP.map(id=>{const f=FILMES.find(x=>x.id===id);return f?`<span>${esc(f.titulo)}</span>`:""}).join("")+
-    (CMP.length<2?'<span style="border:0;background:none;color:var(--sub)">escolha de 2 a ${MAX_CMP} filmes</span>':"")+
+    (CMP.length<2?`<span style="border:0;background:none;color:var(--sub)">escolha de 2 a ${MAX_CMP} filmes</span>`:"")+
     (CMP.length>=MAX_CMP?`<span style="border:0;background:none;color:var(--sub)">máximo de ${MAX_CMP}</span>`:"");
 }
 function abrirComparacao(){
