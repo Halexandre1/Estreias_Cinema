@@ -86,6 +86,17 @@
   .btn:hover{border-color:var(--acc);color:var(--acc)}
   .vazio{color:var(--sub);text-align:center;padding:40px 10px}
 
+  /* premissas do lucro */
+  .premissas{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:13px;color:#cfcfcf}
+  .premissas b{color:var(--txt)}
+  .premissas label{display:flex;align-items:center;gap:8px}
+  .premissas select{padding:5px 8px;font-size:13px}
+  .premissas .formula{color:var(--sub);flex-basis:100%;font-size:12.5px;line-height:1.5}
+  .sit{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .sit.ok{background:rgba(127,216,138,.12);color:#7fd88a}
+  .sit.emp{background:rgba(245,197,24,.12);color:var(--acc)}
+  .sit.pre{background:rgba(255,123,114,.12);color:#ff7b72}
+
   /* tooltip */
   .tip{position:fixed;z-index:50;pointer-events:none;background:#1f1f1f;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:260px;opacity:0;transition:opacity .12s}
   .tip b{display:block;font-size:13.5px;margin-bottom:2px}
@@ -148,6 +159,18 @@
 
   <section class="bloco">
     <h2>Ranking completo <span>Clique no título de uma coluna para ordenar</span></h2>
+    <div class="premissas">
+      <b>Como o lucro é estimado:</b>
+      <label>Parte do estúdio na bilheteria
+        <select id="p-estudio" onchange="premissas()">
+          <option value="40">40%</option><option value="45">45%</option><option value="50" selected>50%</option><option value="55">55%</option><option value="60">60%</option>
+        </select></label>
+      <label>Marketing (% do orçamento)
+        <select id="p-mkt" onchange="premissas()">
+          <option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option><option value="100">100%</option>
+        </select></label>
+      <span class="formula" id="formula"></span>
+    </div>
     <div class="tab-wrap">
       <table>
         <thead><tr id="cab"></tr></thead>
@@ -170,7 +193,7 @@
   Feito por HAlexandre · <a href="https://www.linkedin.com/in/herbert-lemos/" target="_blank" rel="noopener">LinkedIn</a><br>
   <span id="atualizado"></span><br>
   Dados de filmes e bilheteria: TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.<br>
-  Os valores são aproximados, sem correção pela inflação, e podem diferir de fontes oficiais. Lucro bruto = bilheteria − orçamento (não inclui marketing nem a parte dos cinemas).
+  Os valores são aproximados, sem correção pela inflação, e podem diferir de fontes oficiais. Lucro estimado = parte do estúdio na bilheteria − orçamento − marketing, pela regra de mercado ajustável acima da tabela. Não inclui streaming, TV, produtos licenciados, incentivos fiscais nem participações de elenco: é uma estimativa, não o resultado contábil real.
 </footer>
 
 <script>
@@ -202,7 +225,28 @@ function din(v,curto){
   return `${s} ${x.toLocaleString("pt-BR",{maximumFractionDigits:0})}`;
 }
 const dataBR=d=>{if(!d)return"—";const[a,m,dd]=d.split("-");return`${dd}/${m}/${a}`};
-const lucro=f=>f.orcamento?f.receita-f.orcamento:null;
+let PARTE=.5, MKT=.5;
+try{const p=JSON.parse(localStorage.getItem("bilheteria_premissas")||"{}");if(p.parte)PARTE=p.parte;if(p.mkt)MKT=p.mkt}catch(e){}
+// lucro estimado = parte do estúdio na bilheteria − orçamento − marketing
+const custoTotal=f=>f.orcamento*(1+MKT);
+const lucro=f=>f.orcamento?f.receita*PARTE-custoTotal(f):null;
+const equilibrio=f=>f.orcamento?custoTotal(f)/PARTE:null;   // bilheteria necessária para empatar
+function situacao(f){
+  const e=equilibrio(f); if(!e) return null;
+  const r=f.receita/e;
+  if(r>=1.1) return {c:"ok",t:"✓ Lucro"};
+  if(r>=0.9) return {c:"emp",t:"≈ Empate"};
+  return {c:"pre",t:"✕ Prejuízo"};
+}
+function premissas(){
+  PARTE=+$("p-estudio").value/100; MKT=+$("p-mkt").value/100;
+  try{localStorage.setItem("bilheteria_premissas",JSON.stringify({parte:PARTE,mkt:MKT}))}catch(e){}
+  textoFormula(); render();
+}
+function textoFormula(){
+  const x=((1+MKT)/PARTE).toLocaleString("pt-BR",{maximumFractionDigits:2});
+  $("formula").textContent=`Lucro estimado = ${Math.round(PARTE*100)}% da bilheteria (o resto fica com os cinemas) − orçamento − marketing de ${Math.round(MKT*100)}% do orçamento. Com essas premissas, o filme precisa faturar ${x}× o orçamento para empatar.`;
+}
 const retorno=f=>f.orcamento?f.receita/f.orcamento:null;
 
 function moeda(m){
@@ -265,11 +309,14 @@ function renderKpis(){
   const top=[...f].sort((a,b)=>b.receita-a.receita)[0];
   const comOrc=f.filter(x=>x.orcamento>=5e6);
   const melhor=[...comOrc].sort((a,b)=>retorno(b)-retorno(a))[0];
+  const comLucro=f.filter(x=>x.orcamento);
+  const lucrativo=[...comLucro].sort((a,b)=>lucro(b)-lucro(a))[0];
+  const nLucro=comLucro.filter(x=>lucro(x)>0).length;
   const media=f.length?total/f.length:0;
   $("kpis").innerHTML=`
     <div class="kpi"><small>Bilheteria somada</small><b>${din(total,1)}</b><i>${f.length} filmes</i></div>
     <div class="kpi"><small>Maior bilheteria</small><b>${top?din(top.receita,1):"—"}</b><i title="${esc(top?.titulo)}">${esc(top?.titulo||"—")}</i></div>
-    <div class="kpi"><small>Média por filme</small><b>${din(media,1)}</b><i>bilheteria mundial</i></div>
+    <div class="kpi"><small>Mais lucrativo (estimado)</small><b>${lucrativo?din(lucro(lucrativo),1):"—"}</b><i title="${esc(lucrativo?.titulo)}">${lucrativo?esc(lucrativo.titulo)+` · ${nLucro} de ${comLucro.length} no lucro`:"—"}</i></div>
     <div class="kpi"><small>Melhor retorno</small><b>${melhor?retorno(melhor).toLocaleString("pt-BR",{maximumFractionDigits:1})+"×":"—"}</b><i title="${esc(melhor?.titulo)}">${melhor?esc(melhor.titulo)+" · orçamento "+din(melhor.orcamento,1):"filmes com orçamento ≥ US$ 5 mi"}</i></div>`;
 }
 
@@ -296,7 +343,8 @@ function mostrar(ev,f){
   const t=$("tip"), r=retorno(f);
   t.innerHTML=`<b>${esc(f.titulo)}</b><span>Estreia no Brasil:</span> ${dataBR(f.estreia_br||f.estreia)}<br>
     <span>Bilheteria:</span> ${din(f.receita)}<br><span>Orçamento:</span> ${din(f.orcamento)}<br>
-    ${r?`<span>Retorno:</span> ${r.toLocaleString("pt-BR",{maximumFractionDigits:1})}× o orçamento<br>`:""}
+    ${r?`<span>Retorno:</span> ${r.toLocaleString("pt-BR",{maximumFractionDigits:1})}× o orçamento<br>
+    <span>Empata com:</span> ${din(equilibrio(f))}<br><span>Lucro estimado:</span> ${din(lucro(f))}<br>`:""}
     <span>${esc(f.generos.slice(0,3).join(" · "))}</span>`;
   t.style.opacity=1;
   const x=Math.min(ev.clientX+14,innerWidth-t.offsetWidth-10), y=Math.min(ev.clientY+14,innerHeight-t.offsetHeight-10);
@@ -310,12 +358,14 @@ const COLS=[
   {id:"estreia",rot:"Estreia (BR)",ord:true,cls:"col-op"},
   {id:"receita",rot:"Bilheteria mundial",num:true,ord:true},
   {id:"orcamento",rot:"Orçamento",num:true,ord:true,cls:"col-op"},
-  {id:"lucro",rot:"Lucro bruto",num:true,ord:true},
+  {id:"lucro",rot:"Lucro estimado",num:true,ord:true},
+  {id:"situacao",rot:"Situação",ord:true},
   {id:"retorno",rot:"Retorno",num:true,ord:true},
   {id:"nota",rot:"Nota",num:true,ord:true,cls:"col-op"},
   {id:"generos",rot:"Gênero",ord:false,cls:"col-op"},
 ];
 function valorOrd(f,c){
+  if(c==="situacao")return f.orcamento?f.receita/equilibrio(f):-Infinity;
   if(c==="lucro")return lucro(f)??-Infinity; if(c==="retorno")return retorno(f)??-Infinity;
   if(c==="titulo")return norm(f.titulo); if(c==="estreia")return f.estreia_br||f.estreia; return f[c];
 }
@@ -325,7 +375,7 @@ function renderTabela(){
     ORD=ORD.col===c.id?{col:c.id,dir:-ORD.dir}:{col:c.id,dir:(c.id==="titulo"?1:-1)}; renderTabela();}});
   const lista=[...FILTRADOS].sort((a,b)=>{const x=valorOrd(a,ORD.col),y=valorOrd(b,ORD.col);return (x>y?1:x<y?-1:0)*ORD.dir});
   const porReceita=[...FILTRADOS].sort((a,b)=>b.receita-a.receita);
-  if(!lista.length){$("corpo").innerHTML=`<tr><td colspan="9" class="vazio">Nenhum filme com esses filtros.</td></tr>`}
+  if(!lista.length){$("corpo").innerHTML=`<tr><td colspan="10" class="vazio">Nenhum filme com esses filtros.</td></tr>`}
   else $("corpo").innerHTML=lista.slice(0,limite).map(f=>{
     const l=lucro(f), r=retorno(f), link=f.imdb?`https://www.imdb.com/title/${f.imdb}/`:`https://www.themoviedb.org/movie/${f.id}`;
     return `<tr>
@@ -336,6 +386,7 @@ function renderTabela(){
       <td class="num"><b>${din(f.receita,1)}</b></td>
       <td class="num col-op">${f.orcamento?din(f.orcamento,1):'<span class="cinza">—</span>'}</td>
       <td class="num ${l==null?"cinza":l>=0?"pos":"neg"}">${l==null?"—":din(l,1)}</td>
+      <td>${(()=>{const st=situacao(f);return st?`<span class="sit ${st.c}" title="Empata com ${din(equilibrio(f),1)}">${st.t}</span>`:'<span class="cinza">sem orçamento</span>'})()}</td>
       <td class="num ${r==null?"cinza":r>=1?"":"neg"}">${r==null?"—":r.toLocaleString("pt-BR",{maximumFractionDigits:1})+"×"}</td>
       <td class="num col-op">${f.nota?f.nota.toLocaleString("pt-BR",{minimumFractionDigits:1}):"—"}</td>
       <td class="col-op">${f.generos.slice(0,2).map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</td>
@@ -345,8 +396,8 @@ function renderTabela(){
 }
 
 function exportar(){
-  const linhas=[["Posição","Filme","Título original","Ano","Estreia no Brasil","Bilheteria mundial (US$)","Orçamento (US$)","Lucro bruto (US$)","Retorno (x)","Nota","Gêneros","Estúdios","Países","IMDb"]];
-  [...FILTRADOS].sort((a,b)=>b.receita-a.receita).forEach((f,i)=>linhas.push([i+1,f.titulo,f.original,f.ano,dataBR(f.estreia_br||f.estreia),f.receita,f.orcamento||"",lucro(f)??"",
+  const linhas=[["Posição","Filme","Título original","Ano","Estreia no Brasil","Bilheteria mundial (US$)","Orçamento (US$)",`Lucro estimado (US$) [estúdio ${Math.round(PARTE*100)}%, marketing ${Math.round(MKT*100)}%]`,"Bilheteria para empatar (US$)","Situação","Retorno (x)","Nota","Gêneros","Estúdios","Países","IMDb"]];
+  [...FILTRADOS].sort((a,b)=>b.receita-a.receita).forEach((f,i)=>linhas.push([i+1,f.titulo,f.original,f.ano,dataBR(f.estreia_br||f.estreia),f.receita,f.orcamento||"",lucro(f)!=null?Math.round(lucro(f)):"",equilibrio(f)?Math.round(equilibrio(f)):"",situacao(f)?.t.replace(/^\S+ /,"")||"",
     retorno(f)?retorno(f).toFixed(2).replace(".",","):"",String(f.nota).replace(".",","),f.generos.join(", "),f.estudios.join(", "),f.paises.map(pais).join(", "),f.imdb?`https://www.imdb.com/title/${f.imdb}/`:""]));
   const csv="\ufeff"+linhas.map(l=>l.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
@@ -358,6 +409,7 @@ fetch("bilheteria.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   if(!DOLAR){$("m-brl").disabled=true;$("m-brl").title="Cotação indisponível hoje"}
   else $("m-brl").title=`Cotação usada: R$ ${DOLAR.valor.toLocaleString("pt-BR",{minimumFractionDigits:2})}`;
   $("atualizado").textContent=`Atualizado em ${d.atualizado_em}`+(DOLAR?` · dólar a R$ ${DOLAR.valor.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})} (${DOLAR.fonte||"cotação do dia"})`:"");
+  $("p-estudio").value=String(Math.round(PARTE*100)); $("p-mkt").value=String(Math.round(MKT*100)); textoFormula();
   anos(); opcoes(); aplicar();
 }).catch(()=>{$("kpis").innerHTML='<div class="vazio" style="grid-column:1/-1">Não consegui carregar os dados agora. Tente de novo em instantes.</div>'});
 </script>
