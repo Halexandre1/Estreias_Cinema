@@ -178,6 +178,16 @@ let FILMES=[], DOLAR=null, MOEDA="USD", ANO="", ORD={col:"receita",dir:-1}, limi
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+// busca tolerante: ignora acentos, hífen, dois-pontos, maiúsculas e espaços
+// ("homem aranha" = "Homem-Aranha", "spiderman" = "Spider-Man", "vingadores ultimato" = "Vingadores: Ultimato")
+const palavras=s=>norm(s).replace(/&/g," e ").replace(/[^a-z0-9]+/g," ").trim();
+const colado=s=>palavras(s).replace(/ /g,"");
+function casa(f,q){
+  if(!q) return true;
+  const alvo=palavras(f.titulo+" "+f.original), alvoColado=colado(f.titulo)+" "+colado(f.original);
+  const termos=palavras(q).split(" ").filter(Boolean);
+  return termos.every(t=>alvo.includes(t)) || alvoColado.includes(colado(q));
+}
 const PAISES={"United States of America":"EUA","United States":"EUA","Hong Kong SAR China":"Hong Kong","Croatia":"Croácia","Nigeria":"Nigéria","Serbia":"Sérvia","Vietnam":"Vietnã","Philippines":"Filipinas","Egypt":"Egito","Greece":"Grécia","Portugal":"Portugal","Romania":"Romênia","Bulgaria":"Bulgária","Peru":"Peru","Pakistan":"Paquistão","Malaysia":"Malásia","Singapore":"Singapura","Luxembourg":"Luxemburgo","Ukraine":"Ucrânia","Lithuania":"Lituânia","Estonia":"Estônia","Latvia":"Letônia","Cyprus":"Chipre","Qatar":"Catar","Jordan":"Jordânia","Lebanon":"Líbano","Tunisia":"Tunísia","Kazakhstan":"Cazaquistão","United Kingdom":"Reino Unido","China":"China","Japan":"Japão","France":"França","Canada":"Canadá","Germany":"Alemanha","South Korea":"Coreia do Sul","India":"Índia","Brazil":"Brasil","Australia":"Austrália","New Zealand":"Nova Zelândia","Spain":"Espanha","Italy":"Itália","Mexico":"México","Hong Kong":"Hong Kong","Ireland":"Irlanda","Belgium":"Bélgica","Hungary":"Hungria","Czech Republic":"Rep. Tcheca","Morocco":"Marrocos","Taiwan":"Taiwan","Thailand":"Tailândia","Indonesia":"Indonésia","Turkey":"Turquia","Russia":"Rússia","Malta":"Malta","Iceland":"Islândia","Norway":"Noruega","Sweden":"Suécia","Denmark":"Dinamarca","Finland":"Finlândia","Poland":"Polônia","Argentina":"Argentina","Chile":"Chile","Colombia":"Colômbia","South Africa":"África do Sul","Netherlands":"Holanda","Switzerland":"Suíça","Austria":"Áustria","Saudi Arabia":"Arábia Saudita","United Arab Emirates":"Emirados Árabes"};
 const pais=p=>PAISES[p]||p;
 
@@ -238,9 +248,9 @@ function opcoes(){
 }
 
 function aplicar(){
-  const q=norm($("q").value).trim(), g=$("f-genero").value, e=$("f-estudio").value, p=$("f-pais").value, o=$("f-orc").value;
+  const q=$("q").value.trim(), g=$("f-genero").value, e=$("f-estudio").value, p=$("f-pais").value, o=$("f-orc").value;
   const [omin,omax]=o?o.split("-").map(Number):[null,null];
-  FILTRADOS=base().filter(f=>(!q||norm(f.titulo+" "+f.original).includes(q))&&(!g||f.generos.includes(g))&&
+  FILTRADOS=base().filter(f=>casa(f,q)&&(!g||f.generos.includes(g))&&
     (!e||f.estudios.includes(e))&&(!p||f.paises.includes(p))&&
     (!o||(f.orcamento&&f.orcamento>=omin*1e6&&f.orcamento<omax*1e6)));
   limite=50; render();
