@@ -13,8 +13,12 @@ import urllib.request
 
 API = "https://api.themoviedb.org/3"
 CHAVE = os.environ.get("TMDB_API_KEY", "").strip()
-ANOS_ATRAS = int(os.environ.get("ANOS_ATRAS", "2"))   # ano atual + 2 anteriores
-PAGINAS_POR_ANO = int(os.environ.get("PAGINAS_POR_ANO", "8"))  # 20 filmes por página
+ANOS_RECENTES = 3            # ano atual + 2 anteriores: top 160 de cada
+PAGINAS_RECENTES = 8         # 20 filmes por página
+ANO_INICIAL = 1975           # anos mais antigos: top 40 de cada
+PAGINAS_ANTIGOS = 2
+PAGINAS_TODOS_TEMPOS = 50    # top 1.000 de todos os tempos
+REVALIDAR_DIAS = 30          # filmes antigos: atualiza os dados a cada 30 dias
 SAIDA = "site/bilheteria.json"
 
 
@@ -77,50 +81,89 @@ def cotacao_dolar():
     return None
 
 
+def ids_discover(paginas, **filtro):
+    ids = []
+    for pagina in range(1, paginas + 1):
+        r = tmdb("/discover/movie", sort_by="revenue.desc", include_adult="false", page=pagina, **filtro)
+        ids += [f["id"] for f in r.get("results", [])]
+        if pagina >= r.get("total_pages", 1):
+            break
+    return ids
+
+
+def detalhes(fid):
+    d = tmdb(f"/movie/{fid}", append_to_response="release_dates")
+    receita = int(d.get("revenue") or 0)
+    orc = int(d.get("budget") or 0)
+    estreia = d.get("release_date", "") or ""
+    return {
+        "id": d["id"],
+        "titulo": d.get("title") or d.get("original_title"),
+        "original": d.get("original_title"),
+        "ano": int(estreia[:4]) if estreia[:4].isdigit() else 0,
+        "estreia": estreia,
+        "estreia_br": estreia_br(d),
+        "receita": receita,
+        "orcamento": orc if orc >= 100_000 else 0,
+        "generos": [g["name"] for g in d.get("genres", [])],
+        "estudios": [c["name"] for c in d.get("production_companies", [])][:3],
+        "paises": [c["name"] for c in d.get("production_countries", [])][:3],
+        "idioma": d.get("original_language", ""),
+        "nota": round(float(d.get("vote_average") or 0), 1),
+        "votos": int(d.get("vote_count") or 0),
+        "duracao": int(d.get("runtime") or 0),
+        "imdb": d.get("imdb_id") or "",
+        "poster": d.get("poster_path") or "",
+    }
+
+
 def main():
     if not CHAVE:
         sys.exit("Falta a chave do TMDB.")
-    ano_atual = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).year
-    filmes = []
-    for ano in range(ano_atual - ANOS_ATRAS, ano_atual + 1):
-        ids = []
-        for pagina in range(1, PAGINAS_POR_ANO + 1):
-            r = tmdb("/discover/movie", primary_release_year=ano, sort_by="revenue.desc",
-                     include_adult="false", page=pagina)
-            ids += [f["id"] for f in r.get("results", [])]
-            if pagina >= r.get("total_pages", 1):
-                break
-        for fid in ids:
-            d = tmdb(f"/movie/{fid}", append_to_response="release_dates")
-            receita = int(d.get("revenue") or 0)
-            if receita < 1_000_000:
-                continue
-            orc = int(d.get("budget") or 0)
-            filmes.append({
-                "id": d["id"],
-                "titulo": d.get("title") or d.get("original_title"),
-                "original": d.get("original_title"),
-                "ano": ano,
-                "estreia": d.get("release_date", ""),
-                "estreia_br": estreia_br(d),
-                "receita": receita,
-                "orcamento": orc if orc >= 100_000 else 0,
-                "generos": [g["name"] for g in d.get("genres", [])],
-                "estudios": [c["name"] for c in d.get("production_companies", [])][:3],
-                "paises": [c["name"] for c in d.get("production_countries", [])][:3],
-                "idioma": d.get("original_language", ""),
-                "nota": round(float(d.get("vote_average") or 0), 1),
-                "votos": int(d.get("vote_count") or 0),
-                "duracao": int(d.get("runtime") or 0),
-                "imdb": d.get("imdb_id") or "",
-                "poster": d.get("poster_path") or "",
-            })
-        print(ano, "->", sum(1 for f in filmes if f["ano"] == ano), "filmes com bilheteria")
+    agora = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)
+    hoje = agora.date().isoformat()
+    ano_atual = agora.year
+    # cache do arquivo anterior: filmes antigos não precisam ser buscados todo dia
+    try:
+        with open(SAIDA, encoding="utf-8") as f:
+            cache = {x["id"]: x for x in json.load(f).get("filmes", [])}
+    except Exception:  # noqa: BLE001
+        cache = {}
+
+    ids = []
+    ids += ids_discover(PAGINAS_TODOS_TEMPOS)
+    for ano in range(ano_atual - ANOS_RECENTES + 1, ano_atual + 1):
+        ids += ids_discover(PAGINAS_RECENTES, primary_release_year=ano)
+    for ano in range(ANO_INICIAL, ano_atual - ANOS_RECENTES + 1):
+        ids += ids_discover(PAGINAS_ANTIGOS, primary_release_year=ano)
+    ids = list(dict.fromkeys(ids))
+    print(len(ids), "filmes candidatos")
+
+    limite_cache = (agora.date() - dt.timedelta(days=REVALIDAR_DIAS)).isoformat()
+    filmes, buscados = [], 0
+    for fid in ids:
+        c = cache.get(fid)
+        recente = c and c.get("ano", 0) >= ano_atual - 1
+        if c and not recente and c.get("coletado_em", "") >= limite_cache:
+            f = c
+        else:
+            try:
+                f = detalhes(fid)
+                f["coletado_em"] = hoje
+                buscados += 1
+            except Exception as e:  # noqa: BLE001
+                if not c:
+                    print("Falhou", fid, e)
+                    continue
+                f = c
+        if f["receita"] >= 1_000_000 and f["ano"]:
+            filmes.append(f)
+    print(buscados, "consultados no TMDB;", len(filmes), "com bilheteria")
     if len(filmes) < 20:
         sys.exit(f"Poucos filmes ({len(filmes)}); mantendo o arquivo anterior.")
     filmes.sort(key=lambda f: f["receita"], reverse=True)
     dados = {
-        "atualizado_em": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).strftime("%d/%m/%Y %H:%M"),
+        "atualizado_em": agora.strftime("%d/%m/%Y %H:%M"),
         "dolar": cotacao_dolar(),
         "filmes": filmes,
     }

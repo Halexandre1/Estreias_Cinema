@@ -32,6 +32,8 @@
   .anos{display:flex;gap:6px;flex-wrap:wrap}
   .chip{background:var(--card);border:1px solid var(--line);color:#d0d0d0;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
   .chip.on{background:var(--acc);border-color:var(--acc);color:#111}
+  .anos select{border-radius:999px;font-weight:600;color:#d0d0d0}
+  .anos select.sel-on{background:var(--acc);border-color:var(--acc);color:#111}
   select,.busca{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;max-width:200px}
   .busca{flex:1 1 180px;max-width:none;border-radius:999px;padding:8px 14px}
   select:focus,.busca:focus{outline:none;border-color:var(--acc)}
@@ -107,7 +109,7 @@
   <div class="topo">
     <div>
       <h1>Bilheterias do <span>cinema</span></h1>
-      <p class="sub">As maiores bilheterias do mundo, com filtros por ano, gênero, estúdio e país. Atualizado sozinho todo dia.</p>
+      <p class="sub">As maiores bilheterias do mundo, de todos os tempos até hoje, com filtros por período, gênero, estúdio e país. Atualizado sozinho todo dia.</p>
     </div>
     <div class="moeda" role="group" aria-label="Moeda">
       <button id="m-usd" class="on" onclick="moeda('USD')">US$</button>
@@ -168,7 +170,7 @@
   Feito por HAlexandre · <a href="https://www.linkedin.com/in/herbert-lemos/" target="_blank" rel="noopener">LinkedIn</a><br>
   <span id="atualizado"></span><br>
   Dados de filmes e bilheteria: TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.<br>
-  Os valores são aproximados e podem diferir de fontes oficiais. Lucro bruto = bilheteria − orçamento (não inclui marketing nem a parte dos cinemas).
+  Os valores são aproximados, sem correção pela inflação, e podem diferir de fontes oficiais. Lucro bruto = bilheteria − orçamento (não inclui marketing nem a parte dos cinemas).
 </footer>
 
 <script>
@@ -210,12 +212,24 @@ function preencher(id,valores,rot=x=>x,minimo=1){
 function anos(){
   const lista=[...new Set(FILMES.map(f=>f.ano))].sort((a,b)=>b-a);
   if(!ANO) ANO=String(lista[0]);
-  $("anos").innerHTML=lista.map(a=>`<button class="chip${String(a)===ANO?" on":""}" data-a="${a}">${a}</button>`).join("")+
-    `<button class="chip${ANO==="todos"?" on":""}" data-a="todos">Todos</button>`;
+  const rapidos=lista.slice(0,3).map(String);
+  const outro=!["todos",...rapidos].includes(ANO);
+  $("anos").innerHTML=`<button class="chip${ANO==="todos"?" on":""}" data-a="todos">Todos os tempos</button>`+
+    rapidos.map(a=>`<button class="chip${a===ANO?" on":""}" data-a="${a}">${a}</button>`).join("")+
+    `<select id="outro" class="${outro?"sel-on":""}" aria-label="Outro período"><option value="">Outro período…</option>
+      <optgroup label="Décadas">${[...new Set(lista.map(a=>Math.floor(a/10)*10))].map(d=>`<option value="d${d}">Anos ${d}</option>`).join("")}</optgroup>
+      <optgroup label="Anos">${lista.slice(3).map(a=>`<option value="${a}">${a}</option>`).join("")}</optgroup></select>`;
+  if(outro) $("outro").value=ANO;
   $("anos").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ANO=b.dataset.a;anos();opcoes();aplicar()});
+  $("outro").onchange=e=>{if(e.target.value){ANO=e.target.value;anos();opcoes();aplicar()}};
 }
 
-function base(){return FILMES.filter(f=>ANO==="todos"||String(f.ano)===ANO)}
+function rotuloPeriodo(){
+  if(ANO==="todos") return "todos os tempos";
+  if(ANO.startsWith("d")) return `anos ${ANO.slice(1)}`;
+  return `lançamentos de ${ANO}`;
+}
+function base(){return FILMES.filter(f=>ANO==="todos"||(ANO.startsWith("d")?Math.floor(f.ano/10)*10===+ANO.slice(1):String(f.ano)===ANO))}
 function opcoes(){
   const b=base();
   preencher("f-genero",b.map(f=>f.generos));
@@ -251,7 +265,7 @@ function renderKpis(){
 
 function renderBarras(){
   const top=[...FILTRADOS].sort((a,b)=>b.receita-a.receita).slice(0,10);
-  $("top-sub").textContent=ANO==="todos"?"todos os anos":`lançamentos de ${ANO}`;
+  $("top-sub").textContent=rotuloPeriodo();
   if(!top.length){$("barras").innerHTML='<div class="vazio">Nenhum filme com esses filtros.</div>';return}
   const max=top[0].receita;
   $("barras").innerHTML=top.map((f,i)=>`
@@ -326,7 +340,7 @@ function exportar(){
     retorno(f)?retorno(f).toFixed(2).replace(".",","):"",String(f.nota).replace(".",","),f.generos.join(", "),f.estudios.join(", "),f.paises.map(pais).join(", "),f.imdb?`https://www.imdb.com/title/${f.imdb}/`:""]));
   const csv="\ufeff"+linhas.map(l=>l.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download=`bilheterias_${ANO}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  a.download=`bilheterias_${ANO==='todos'?'todos_os_tempos':ANO.replace('d','decada_')}.csv`; a.click(); URL.revokeObjectURL(a.href);
 }
 
 fetch("bilheteria.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
