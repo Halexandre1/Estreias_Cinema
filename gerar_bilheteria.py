@@ -257,6 +257,14 @@ def main():
     with open(SAIDA_DET, "w", encoding="utf-8") as f:
         json.dump({str(k): v for k, v in detalhes_out.items() if k in ids_ok}, f,
                   ensure_ascii=False, separators=(",", ":"))
+    # resumo pequeno (top 10 de cada ano e de sempre) para o robô do Telegram responder rápido
+    def top(lista):
+        return [{"t": x["titulo"], "r": x["receita"], "a": x["ano"]} for x in lista[:10]]
+    anos = sorted({x["ano"] for x in filmes}, reverse=True)
+    resumo = {"atualizado_em": dados["atualizado_em"], "sempre": top(filmes),
+              "anos": {str(a): top([x for x in filmes if x["ano"] == a]) for a in anos}}
+    with open("site/bilheteria_resumo.json", "w", encoding="utf-8") as f:
+        json.dump(resumo, f, ensure_ascii=False, separators=(",", ":"))
     print(len(filmes), "filmes gravados;", len(detalhes_out), "com detalhes; inflação:", dados["inflacao"]["fonte"])
 
 
