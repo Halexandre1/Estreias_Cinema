@@ -14,9 +14,9 @@ import urllib.request
 API = "https://api.themoviedb.org/3"
 CHAVE = os.environ.get("TMDB_API_KEY", "").strip()
 ANOS_RECENTES = 3            # ano atual + 2 anteriores: top 160 de cada
-PAGINAS_RECENTES = 8         # 20 filmes por página
-ANO_INICIAL = 1975           # anos mais antigos: top 40 de cada
-PAGINAS_ANTIGOS = 2
+PAGINAS_RECENTES = 10        # 20 filmes por página
+ANO_INICIAL = 1970           # anos mais antigos: top 100 de cada
+PAGINAS_ANTIGOS = 5
 PAGINAS_TODOS_TEMPOS = 50    # top 1.000 de todos os tempos
 REVALIDAR_DIAS = 30          # filmes antigos: atualiza os dados a cada 30 dias
 SAIDA = "site/bilheteria.json"
@@ -201,26 +201,43 @@ def main():
     print(len(ids), "filmes candidatos")
 
     limite_cache = (agora.date() - dt.timedelta(days=REVALIDAR_DIAS)).isoformat()
-    filmes, buscados = [], 0
-    for fid in ids:
+
+    def precisa_buscar(fid):
         c = cache.get(fid)
         recente = c and c.get("ano", 0) >= ano_atual - 1
-        if c and not recente and c.get("coletado_em", "") >= limite_cache and fid in det_cache:
+        return not (c and not recente and c.get("coletado_em", "") >= limite_cache and fid in det_cache)
+
+    # busca no TMDB em paralelo (8 de cada vez) só os filmes novos, recentes ou vencidos
+    from concurrent.futures import ThreadPoolExecutor
+
+    def buscar(fid):
+        try:
+            return fid, detalhes(fid), None
+        except Exception as e:  # noqa: BLE001
+            return fid, None, e
+
+    a_buscar = [fid for fid in ids if precisa_buscar(fid)]
+    novos = {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for fid, f, erro in ex.map(buscar, a_buscar):
+            if f:
+                novos[fid] = f
+            elif fid not in cache:
+                print("Falhou", fid, erro)
+
+    filmes, buscados = [], len(novos)
+    for fid in ids:
+        c = cache.get(fid)
+        if fid in novos:
+            f = novos[fid]
+            detalhes_out[fid] = f.pop("_det")
+            f["coletado_em"] = hoje
+        elif c:
             f = c
-            detalhes_out[fid] = det_cache[fid]
+            if fid in det_cache:
+                detalhes_out[fid] = det_cache[fid]
         else:
-            try:
-                f = detalhes(fid)
-                detalhes_out[fid] = f.pop("_det")
-                f["coletado_em"] = hoje
-                buscados += 1
-            except Exception as e:  # noqa: BLE001
-                if not c:
-                    print("Falhou", fid, e)
-                    continue
-                f = c
-                if fid in det_cache:
-                    detalhes_out[fid] = det_cache[fid]
+            continue
         if f["receita"] >= 1_000_000 and f["ano"]:
             filmes.append(f)
     print(buscados, "consultados no TMDB;", len(filmes), "com bilheteria")
