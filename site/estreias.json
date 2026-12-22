@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-22T13:05:07.435533+00:00",
+ "atualizado_em": "2026-12-22T16:57:00.391015+00:00",
  "filmes": [
   {
    "id": 1170608,
@@ -338,7 +338,7 @@
    "estreia": "2027-02-11",
    "sinopse": "Duas crianças descobrem um bosque repleto de charcos que conduzem a outros mundos. Um deles leva-as a uma cidade morta sob um sol moribundo, onde despertam uma rainha que exterminou a sua população e a trazem acidentalmente de volta para Londres.",
    "generos": "Ação, Fantasia, Família",
-   "duracao": 120,
+   "duracao": 0,
    "imdb": "tt9077514",
    "popularidade": 18.0
   },
