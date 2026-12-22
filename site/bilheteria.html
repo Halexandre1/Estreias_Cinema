@@ -17,13 +17,17 @@
   body{background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;min-height:100vh}
   a{color:inherit;text-decoration:none}
   .wrap{width:min(1200px,94%);margin:0 auto}
-  header{padding:34px 0 18px}
-  .marca{font-weight:800;letter-spacing:.2em;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:10px}
-  .marca .emblema{height:52px;width:auto}
-  .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-  h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:8px 0 6px}
+  header{padding:16px 0 12px}
+  .topo{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap}
+  .titulo{display:flex;align-items:center;gap:12px;min-width:0}
+  .titulo .emblema{height:50px;width:auto;flex:none}
+  .marca{font-weight:800;letter-spacing:.2em;font-size:10.5px;color:var(--sub)}
+  h1{font-size:clamp(22px,3vw,28px);line-height:1.1;margin:1px 0 3px}
   h1 span{color:var(--acc)}
-  .sub{color:var(--sub);max-width:620px}
+  .sub{color:var(--sub);font-size:13px;line-height:1.35}
+  /* emblema que aparece na barra de filtros quando a página rola */
+  .mini-logo{height:30px;width:auto;display:none;flex:none;margin-right:2px}
+  body.rolou .mini-logo{display:block}
   .moeda{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
   .moeda button{background:none;border:0;color:var(--sub);font:inherit;font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
   .moeda button.on{background:var(--acc);color:#111}
@@ -194,12 +198,15 @@
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="marca"><img src="emblema.png" alt="" class="emblema">HALEXANDRE</div>
+<header class="wrap" id="cabecalho">
   <div class="topo">
-    <div>
-      <h1>Bilheterias do <span>cinema</span></h1>
-      <p class="sub">As maiores bilheterias do mundo, de todos os tempos até hoje, com filtros por período, gênero, estúdio e país. Atualizado sozinho todo dia.</p>
+    <div class="titulo">
+      <img src="emblema.png" alt="HAlexandre" class="emblema">
+      <div>
+        <div class="marca">HALEXANDRE</div>
+        <h1>Bilheterias do <span>cinema</span></h1>
+        <p class="sub">As maiores bilheterias do mundo, de todos os tempos · atualizado todo dia</p>
+      </div>
     </div>
     <div class="chaves">
       <div class="moeda" role="group" aria-label="Valores">
@@ -217,6 +224,7 @@
 <div class="filtros">
   <div class="wrap">
     <div class="linha-f">
+      <a href="#" class="mini-logo-link" onclick="scrollTo({top:0,behavior:'smooth'});return false" title="Voltar ao topo"><img src="emblema.png" alt="HAlexandre" class="mini-logo"></a>
       <div class="anos" id="anos"></div>
       <input class="busca" id="q" type="search" placeholder="Buscar filme… (ex.: rambo)" oninput="aplicar()">
       <select id="f-genero" onchange="aplicar()" aria-label="Gênero"><option value="">Todos os gêneros</option></select>
@@ -702,6 +710,11 @@ fetch("bilheteria.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   $("p-estudio").value=String(Math.round(PARTE*100)); $("p-mkt").value=String(Math.round(MKT*100)); textoFormula();
   anos(); opcoes(); aplicar();
 }).catch(()=>{$("kpis").innerHTML='<div class="vazio" style="grid-column:1/-1">Não consegui carregar os dados agora. Tente de novo em instantes.</div>'});
+</script>
+<script>
+  // mostra o emblema na barra de filtros quando o cabeçalho sai da tela
+  new IntersectionObserver(([e])=>document.body.classList.toggle("rolou",!e.isIntersecting))
+    .observe(document.getElementById("cabecalho"));
 </script>
 </body>
 </html>
