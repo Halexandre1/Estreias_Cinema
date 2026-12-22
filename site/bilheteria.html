@@ -369,7 +369,8 @@ function preencher(id,valores,rot=x=>x,minimo=1){
 
 function anos(){
   const lista=[...new Set(FILMES.map(f=>f.ano))].sort((a,b)=>b-a);
-  if(!ANO) ANO=String(lista[0]);
+  // no começo do ano, enquanto o ano novo tem poucos filmes, abre no ano anterior
+  if(!ANO){const n=FILMES.filter(f=>f.ano===lista[0]).length; ANO=String(n<10&&lista[1]?lista[1]:lista[0]);}
   const rapidos=lista.slice(0,3).map(String);
   const outro=!["todos",...rapidos].includes(ANO);
   $("anos").innerHTML=`<button class="chip${ANO==="todos"?" on":""}" data-a="todos">Todos os tempos</button>`+
