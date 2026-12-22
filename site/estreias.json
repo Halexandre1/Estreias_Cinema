@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-22T16:57:00.391015+00:00",
+ "atualizado_em": "2026-12-22T23:16:09.043881+00:00",
  "filmes": [
   {
    "id": 1170608,
@@ -73,7 +73,7 @@
    "original": "Jumanji: Open World",
    "estreia": "2027-01-07",
    "sinopse": "Nossos heróis já escaparam das selvas de Jumanji antes, mas desta vez o jogo vem até nós. Jumanji se liberta do console, liberando o caos em nosso mundo.",
-   "generos": "Aventura, Comédia, Fantasia",
+   "generos": "Aventura, Comédia, Fantasia, Ação",
    "duracao": 121,
    "imdb": "tt26735127",
    "popularidade": 55.4
@@ -618,6 +618,17 @@
    "popularidade": 7.1
   },
   {
+   "id": 1177369,
+   "titulo": "A Lenda de Zelda",
+   "original": "The Legend of Zelda",
+   "estreia": "2027-04-29",
+   "sinopse": "",
+   "generos": "Ação, Aventura, Fantasia",
+   "duracao": 0,
+   "imdb": "tt29873948",
+   "popularidade": 6.5
+  },
+  {
    "id": 1559269,
    "titulo": "Everybody Wants to Fuck Me",
    "original": "Everybody Wants to F*** Me",
@@ -627,17 +638,6 @@
    "duracao": 97,
    "imdb": "tt38629979",
    "popularidade": 2.2
-  },
-  {
-   "id": 1177369,
-   "titulo": "A Lenda de Zelda",
-   "original": "The Legend of Zelda",
-   "estreia": "2027-05-06",
-   "sinopse": "",
-   "generos": "Ação, Aventura, Fantasia",
-   "duracao": 0,
-   "imdb": "tt29873948",
-   "popularidade": 6.5
   },
   {
    "id": 532652,
@@ -652,7 +652,7 @@
   },
   {
    "id": 1540936,
-   "titulo": "Anything but Ghosts",
+   "titulo": "Tudo Menos Fantasmas",
    "original": "Anything but Ghosts",
    "estreia": "2027-05-06",
    "sinopse": "Dois vigaristas que operam um falso negócio de investigação paranormal são arrastados para um pesadelo aterrorizante após encontrarem uma entidade maligna real.",
