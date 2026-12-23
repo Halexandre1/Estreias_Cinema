@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T16:43:17.100871+00:00",
+ "atualizado_em": "2026-12-23T23:12:11.088628+00:00",
  "filmes": [
   {
    "id": 1003596,
@@ -30,7 +30,7 @@
    "estreia": "2027-01-01",
    "sinopse": "Acompanhe Red em uma aventura inédita que se tornará a mais importante de sua vida. O pássaro mais irritado do mundo terá que lidar com a paternidade ao mesmo tempo em que faz de tudo para salvar o mundo.",
    "generos": "Aventura, Animação, Comédia, Família, Ficção científica",
-   "duracao": 96,
+   "duracao": 98,
    "imdb": "tt32557122",
    "popularidade": 36.2
   },
@@ -293,7 +293,7 @@
    "original": "Remain",
    "estreia": "2027-02-04",
    "sinopse": "Quando o recluso arquiteto Tate Gordon se muda para uma pequena cidade litorânea para concluir seu mais recente projeto, ele conhece uma jovem fascinante que o tira de sua concha e o coloca no centro de um mistério mortal que paira sobre a cidade.",
-   "generos": "Romance, Mistério, Terror",
+   "generos": "Romance, Mistério, Thriller",
    "duracao": 0,
    "imdb": "tt35621542",
    "popularidade": 7.3
