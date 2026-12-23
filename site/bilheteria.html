@@ -99,6 +99,10 @@
   .btn{background:var(--card2);border:1px solid var(--line2);color:var(--txt);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
   .btn:hover{border-color:var(--acc);color:var(--acc)}
   .vazio{color:var(--sub);text-align:center;padding:40px 10px}
+  .dica-busca:empty{display:none}
+  .dica-busca{background:#241f0c;border:1px solid rgba(245,197,24,.45);border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:13px;color:var(--txt)}
+  .dica-busca a{color:var(--acc);font-weight:700;margin-left:6px}
+  small.pessoa{display:block;color:var(--acc);font-size:11.5px}
 
   /* premissas do lucro */
   .premissas{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 0;font-size:13px;color:#cfcfcf}
@@ -226,7 +230,7 @@
     <div class="linha-f">
       <a href="#" class="mini-logo-link" onclick="scrollTo({top:0,behavior:'smooth'});return false" title="Voltar ao topo"><img src="emblema.png" alt="HAlexandre" class="mini-logo"></a>
       <div class="anos" id="anos"></div>
-      <input class="busca" id="q" type="search" placeholder="Buscar filme… (ex.: rambo)" oninput="aplicar()">
+      <input class="busca" id="q" type="search" placeholder="Buscar filme, ator ou diretor…" oninput="aplicar()">
       <select id="f-genero" onchange="aplicar()" aria-label="Gênero"><option value="">Todos os gêneros</option></select>
       <select id="f-estudio" onchange="aplicar()" aria-label="Estúdio"><option value="">Todos os estúdios</option></select>
       <select id="f-pais" onchange="aplicar()" aria-label="País"><option value="">Todos os países</option></select>
@@ -264,6 +268,7 @@
 
   <section class="bloco">
     <h2>Ranking completo <span>Clique no título de uma coluna para ordenar</span></h2>
+    <div id="dica-busca" class="dica-busca"></div>
     <div class="tab-wrap">
       <table>
         <thead><tr id="cab"></tr></thead>
@@ -328,7 +333,13 @@ function casa(f,q){
   if(!q) return true;
   const alvo=palavras(f.titulo+" "+f.original), alvoColado=colado(f.titulo)+" "+colado(f.original);
   const termos=palavras(q).split(" ").filter(Boolean);
-  return termos.every(t=>alvo.includes(t)) || alvoColado.includes(colado(q));
+  return termos.every(t=>alvo.includes(t)) || alvoColado.includes(colado(q)) || !!pessoaQueCasa(f,q);
+}
+// ator ou diretor do filme que bate com a busca (ex.: "adam sandler", "sandler", "spielberg")
+function pessoaQueCasa(f,q){
+  if(!q||!f.pessoas) return null;
+  const termos=palavras(q).split(" ").filter(Boolean);
+  return f.pessoas.find(p=>{const n=" "+palavras(p)+" ";return termos.every(t=>n.includes(" "+t))})||null;
 }
 const PAISES={"United States of America":"EUA","United States":"EUA","Hong Kong SAR China":"Hong Kong","Croatia":"Croácia","Nigeria":"Nigéria","Serbia":"Sérvia","Vietnam":"Vietnã","Philippines":"Filipinas","Egypt":"Egito","Greece":"Grécia","Portugal":"Portugal","Romania":"Romênia","Bulgaria":"Bulgária","Peru":"Peru","Pakistan":"Paquistão","Malaysia":"Malásia","Singapore":"Singapura","Luxembourg":"Luxemburgo","Ukraine":"Ucrânia","Lithuania":"Lituânia","Estonia":"Estônia","Latvia":"Letônia","Cyprus":"Chipre","Qatar":"Catar","Jordan":"Jordânia","Lebanon":"Líbano","Tunisia":"Tunísia","Kazakhstan":"Cazaquistão","United Kingdom":"Reino Unido","China":"China","Japan":"Japão","France":"França","Canada":"Canadá","Germany":"Alemanha","South Korea":"Coreia do Sul","India":"Índia","Brazil":"Brasil","Australia":"Austrália","New Zealand":"Nova Zelândia","Spain":"Espanha","Italy":"Itália","Mexico":"México","Hong Kong":"Hong Kong","Ireland":"Irlanda","Belgium":"Bélgica","Hungary":"Hungria","Czech Republic":"Rep. Tcheca","Morocco":"Marrocos","Taiwan":"Taiwan","Thailand":"Tailândia","Indonesia":"Indonésia","Turkey":"Turquia","Russia":"Rússia","Malta":"Malta","Iceland":"Islândia","Norway":"Noruega","Sweden":"Suécia","Denmark":"Dinamarca","Finland":"Finlândia","Poland":"Polônia","Argentina":"Argentina","Chile":"Chile","Colombia":"Colômbia","South Africa":"África do Sul","Netherlands":"Holanda","Switzerland":"Suíça","Austria":"Áustria","Saudi Arabia":"Arábia Saudita","United Arab Emirates":"Emirados Árabes"};
 const pais=p=>PAISES[p]||p;
@@ -505,6 +516,11 @@ function renderTabela(){
     ORD=ORD.col===c.id?{col:c.id,dir:-ORD.dir}:{col:c.id,dir:(c.id==="titulo"?1:-1)}; renderTabela();}});
   const lista=[...FILTRADOS].sort((a,b)=>{const x=valorOrd(a,ORD.col),y=valorOrd(b,ORD.col);return (x>y?1:x<y?-1:0)*ORD.dir});
   const porReceita=[...FILTRADOS].sort((a,b)=>b.receita-a.receita);
+  const q=$("q").value.trim(), dica=$("dica-busca");
+  if(q&&ANO!=="todos"){
+    const salva=ANO; ANO="todos"; const n=filtrar().length; ANO=salva;
+    dica.innerHTML=n>lista.length?`Mostrando só ${esc(rotuloPeriodo())}: ${lista.length} de ${n} filmes. <a href="#" onclick="ANO='todos';anos();aplicar();return false">Ver em todos os tempos</a>`:"";
+  } else dica.innerHTML="";
   if(!lista.length){$("corpo").innerHTML=`<tr><td colspan="11" class="vazio">Nenhum filme com esses filtros.</td></tr>`}
   else $("corpo").innerHTML=lista.slice(0,limite).map(f=>{
     const l=lucro(f), r=retorno(f);
@@ -512,7 +528,7 @@ function renderTabela(){
       <td class="cmp"><button class="ck${CMP.includes(f.id)?" on":""}" title="Comparar" aria-label="Comparar ${esc(f.titulo)}" onclick="alternarCmp(${f.id})">${CMP.includes(f.id)?"✓":""}</button></td>
       <td class="rank">${porReceita.indexOf(f)+1}</td>
       <td><div class="filme">${f.poster?`<img loading="lazy" src="https://image.tmdb.org/t/p/w92${esc(f.poster)}" alt="">`:'<span class="ph"></span>'}
-        <div><b><a href="#" onclick="abrirFilme(${f.id});return false">${esc(f.titulo)}</a></b>${f.original&&f.original!==f.titulo?`<small>${esc(f.original)}</small>`:""}</div></div></td>
+        <div><b><a href="#" onclick="abrirFilme(${f.id});return false">${esc(f.titulo)}</a></b>${f.original&&f.original!==f.titulo?`<small>${esc(f.original)}</small>`:""}${(()=>{const q=$("q").value.trim(),p=pessoaQueCasa(f,q);return p&&!palavras(f.titulo+" "+f.original).includes(palavras(q))?`<small class="pessoa">com ${esc(p)}</small>`:""})()}</div></div></td>
       <td class="col-op">${dataBR(f.estreia_br||f.estreia)}</td>
       <td class="num"><b>${din(f.receita,1)}</b></td>
       <td class="num col-op">${f.orcamento?din(f.orcamento,1):'<span class="cinza">—</span>'}</td>
@@ -709,6 +725,11 @@ fetch("bilheteria.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   $("atualizado").textContent=`Atualizado em ${d.atualizado_em}`+(DOLAR?` · dólar a R$ ${DOLAR.valor.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})} (${DOLAR.fonte||"cotação do dia"})`:"");
   $("p-estudio").value=String(Math.round(PARTE*100)); $("p-mkt").value=String(Math.round(MKT*100)); textoFormula();
   anos(); opcoes(); aplicar();
+  // atores e diretores chegam depois, em segundo plano, para não atrasar a abertura
+  fetch("pessoas.json",{cache:"no-store"}).then(r=>r.json()).then(p=>{
+    FILMES.forEach(f=>{f.pessoas=p[f.id]||[]});
+    if($("q").value.trim()) aplicar();
+  }).catch(()=>{});
 }).catch(()=>{$("kpis").innerHTML='<div class="vazio" style="grid-column:1/-1">Não consegui carregar os dados agora. Tente de novo em instantes.</div>'});
 </script>
 <script>

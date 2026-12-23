@@ -257,6 +257,15 @@ def main():
     with open(SAIDA_DET, "w", encoding="utf-8") as f:
         json.dump({str(k): v for k, v in detalhes_out.items() if k in ids_ok}, f,
                   ensure_ascii=False, separators=(",", ":"))
+    # elenco principal e direção, num arquivo à parte, para a busca por ator/diretor
+    pessoas = {}
+    for f in filmes:
+        det = detalhes_out.get(f["id"]) or {}
+        nomes = (det.get("elenco") or [])[:6] + (det.get("diretor") or [])
+        if nomes:
+            pessoas[str(f["id"])] = nomes
+    with open("site/pessoas.json", "w", encoding="utf-8") as f:
+        json.dump(pessoas, f, ensure_ascii=False, separators=(",", ":"))
     # resumo pequeno (top 10 de cada ano e de sempre) para o robô do Telegram responder rápido
     def top(lista):
         return [{"t": x["titulo"], "r": x["receita"], "a": x["ano"]} for x in lista[:10]]
