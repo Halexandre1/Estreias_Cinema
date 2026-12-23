@@ -435,6 +435,11 @@ function opcoes(){
 }
 
 function aplicar(){
+  // busca sem nenhum resultado no período escolhido: procura em todos os tempos
+  if($("q").value.trim()&&ANO!=="todos"&&!filtrar().length){
+    const salva=ANO; ANO="todos";
+    if(filtrar().length) anos(); else ANO=salva;
+  }
   opcoes();
   FILTRADOS=filtrar();
   limite=50; render();
