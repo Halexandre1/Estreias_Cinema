@@ -1,17 +1,6 @@
 {
- "atualizado_em": "2026-12-26T22:00:06.310533+00:00",
+ "atualizado_em": "2026-12-27T15:12:53.798944+00:00",
  "filmes": [
-  {
-   "id": 1443069,
-   "titulo": "3xHelô",
-   "original": "3xHelô",
-   "estreia": "2026-12-31",
-   "sinopse": "Uma garota acabou de terminar o namoro e precisa desabafar.",
-   "generos": "Drama",
-   "duracao": 20,
-   "imdb": null,
-   "popularidade": 2.0
-  },
   {
    "id": 1437981,
    "titulo": "Covarde",
@@ -21,18 +10,7 @@
    "generos": "Drama, Romance, Guerra",
    "duracao": 128,
    "imdb": "tt39328391",
-   "popularidade": 13.9
-  },
-  {
-   "id": 1591027,
-   "titulo": "Tadaima",
-   "original": "Tadaima",
-   "estreia": "2026-12-31",
-   "sinopse": "",
-   "generos": "",
-   "duracao": 0,
-   "imdb": null,
-   "popularidade": 2.0
+   "popularidade": 14.4
   },
   {
    "id": 1300926,
@@ -43,7 +21,7 @@
    "generos": "Aventura, Animação, Comédia, Família, Ficção científica",
    "duracao": 98,
    "imdb": "tt32557122",
-   "popularidade": 47.9
+   "popularidade": 49.0
   },
   {
    "id": 1291712,
@@ -54,7 +32,7 @@
    "generos": "Drama, História",
    "duracao": 123,
    "imdb": "tt27811248",
-   "popularidade": 2.3
+   "popularidade": 2.6
   },
   {
    "id": 1260649,
@@ -65,7 +43,7 @@
    "generos": "Aventura, Comédia, Fantasia, Ação",
    "duracao": 121,
    "imdb": "tt26735127",
-   "popularidade": 131.7
+   "popularidade": 164.1
   },
   {
    "id": 1021848,
@@ -76,7 +54,7 @@
    "generos": "Drama",
    "duracao": 121,
    "imdb": "tt27541205",
-   "popularidade": 3.4
+   "popularidade": 3.5
   },
   {
    "id": 587357,
@@ -87,7 +65,7 @@
    "generos": "Aventura, Animação, Comédia, Família",
    "duracao": 88,
    "imdb": "tt33996352",
-   "popularidade": 3.8
+   "popularidade": 4.2
   },
   {
    "id": 1381273,
@@ -98,7 +76,7 @@
    "generos": "Crime, Drama, Thriller",
    "duracao": 115,
    "imdb": "tt34385689",
-   "popularidade": 40.8
+   "popularidade": 41.1
   },
   {
    "id": 1422041,
@@ -109,7 +87,7 @@
    "generos": "Drama, Guerra",
    "duracao": 155,
    "imdb": "tt35511966",
-   "popularidade": 40.4
+   "popularidade": 54.2
   },
   {
    "id": 1440769,
@@ -120,7 +98,7 @@
    "generos": "Ação, Crime, Thriller",
    "duracao": 116,
    "imdb": "tt35935357",
-   "popularidade": 20.7
+   "popularidade": 20.4
   },
   {
    "id": 1599230,
@@ -131,7 +109,7 @@
    "generos": "Drama",
    "duracao": 111,
    "imdb": "tt37363222",
-   "popularidade": 9.6
+   "popularidade": 10.3
   },
   {
    "id": 621304,
@@ -142,7 +120,7 @@
    "generos": "Fantasia, Ação, Aventura",
    "duracao": 146,
    "imdb": "tt6779038",
-   "popularidade": 10.3
+   "popularidade": 9.9
   },
   {
    "id": 1280405,
@@ -153,7 +131,7 @@
    "generos": "Animação, Família, Fantasia, Aventura",
    "duracao": 84,
    "imdb": "tt31520900",
-   "popularidade": 2.7
+   "popularidade": 2.2
   },
   {
    "id": 1364953,
@@ -164,7 +142,7 @@
    "generos": "Terror, Drama, Mistério",
    "duracao": 89,
    "imdb": "tt15284556",
-   "popularidade": 3.8
+   "popularidade": 4.1
   },
   {
    "id": 1520592,
@@ -175,7 +153,7 @@
    "generos": "Terror, Thriller",
    "duracao": 92,
    "imdb": "tt33085567",
-   "popularidade": 7.2
+   "popularidade": 7.8
   },
   {
    "id": 1492198,
@@ -186,7 +164,7 @@
    "generos": "Drama, Comédia",
    "duracao": 140,
    "imdb": "tt37171180",
-   "popularidade": 25.3
+   "popularidade": 21.6
   },
   {
    "id": 1461490,
@@ -197,7 +175,7 @@
    "generos": "Drama, História, Romance",
    "duracao": 110,
    "imdb": "tt17055444",
-   "popularidade": 11.1
+   "popularidade": 10.4
   },
   {
    "id": 1421903,
@@ -208,7 +186,7 @@
    "generos": "Terror",
    "duracao": 120,
    "imdb": "tt35514120",
-   "popularidade": 60.6
+   "popularidade": 87.7
   },
   {
    "id": 1476614,
@@ -219,7 +197,7 @@
    "generos": "Drama",
    "duracao": 196,
    "imdb": "tt36834996",
-   "popularidade": 14.7
+   "popularidade": 15.5
   },
   {
    "id": 1336166,
@@ -230,7 +208,7 @@
    "generos": "Comédia",
    "duracao": 95,
    "imdb": "tt33184695",
-   "popularidade": 4.6
+   "popularidade": 4.0
   },
   {
    "id": 1176962,
@@ -241,7 +219,7 @@
    "generos": "Drama",
    "duracao": 93,
    "imdb": "tt25399154",
-   "popularidade": 6.1
+   "popularidade": 6.9
   },
   {
    "id": 1384758,
@@ -252,7 +230,7 @@
    "generos": "Aventura, Animação, Família, Comédia",
    "duracao": 88,
    "imdb": "tt34512981",
-   "popularidade": 15.2
+   "popularidade": 14.9
   },
   {
    "id": 1391239,
@@ -263,7 +241,7 @@
    "generos": "Música, Comédia, Drama",
    "duracao": 105,
    "imdb": "tt34718200",
-   "popularidade": 26.7
+   "popularidade": 28.3
   },
   {
    "id": 1124006,
@@ -274,7 +252,7 @@
    "generos": "Crime, Thriller, Drama",
    "duracao": 106,
    "imdb": "tt27706987",
-   "popularidade": 5.5
+   "popularidade": 5.6
   },
   {
    "id": 920167,
@@ -285,7 +263,7 @@
    "generos": "Animação, Fantasia, Drama",
    "duracao": 130,
    "imdb": "tt31970593",
-   "popularidade": 4.4
+   "popularidade": 4.0
   },
   {
    "id": 1372443,
@@ -296,7 +274,7 @@
    "generos": "Drama",
    "duracao": 125,
    "imdb": "tt30093348",
-   "popularidade": 22.3
+   "popularidade": 26.9
   },
   {
    "id": 1401459,
@@ -307,7 +285,7 @@
    "generos": "Drama",
    "duracao": 146,
    "imdb": "tt35410859",
-   "popularidade": 25.4
+   "popularidade": 26.7
   },
   {
    "id": 1340208,
@@ -318,7 +296,7 @@
    "generos": "Ação, Thriller",
    "duracao": 0,
    "imdb": "tt33295857",
-   "popularidade": 4.0
+   "popularidade": 4.2
   },
   {
    "id": 1425859,
@@ -329,7 +307,7 @@
    "generos": "Romance, Mistério, Thriller",
    "duracao": 0,
    "imdb": "tt35621542",
-   "popularidade": 10.6
+   "popularidade": 9.7
   },
   {
    "id": 1147572,
@@ -340,7 +318,7 @@
    "generos": "Ação, Fantasia, Família",
    "duracao": 0,
    "imdb": "tt9077514",
-   "popularidade": 16.6
+   "popularidade": 15.3
   },
   {
    "id": 1380163,
@@ -351,7 +329,7 @@
    "generos": "Terror, Mistério",
    "duracao": 109,
    "imdb": "tt34378250",
-   "popularidade": 4.5
+   "popularidade": 4.2
   },
   {
    "id": 1084728,
@@ -362,7 +340,7 @@
    "generos": "Animação, Aventura, Comédia, Família, Fantasia",
    "duracao": 86,
    "imdb": "tt32243339",
-   "popularidade": 8.3
+   "popularidade": 8.2
   },
   {
    "id": 1084409,
@@ -373,7 +351,7 @@
    "generos": "Thriller, Drama, Crime",
    "duracao": 106,
    "imdb": "tt14129116",
-   "popularidade": 11.6
+   "popularidade": 11.2
   },
   {
    "id": 1523553,
@@ -384,7 +362,7 @@
    "generos": "Drama, Crime",
    "duracao": 100,
    "imdb": "tt16390372",
-   "popularidade": 2.2
+   "popularidade": 2.5
   },
   {
    "id": 1511780,
@@ -395,7 +373,7 @@
    "generos": "Drama, Thriller",
    "duracao": 134,
    "imdb": "tt34888026",
-   "popularidade": 3.5
+   "popularidade": 3.8
   },
   {
    "id": 1425472,
@@ -406,7 +384,7 @@
    "generos": "Faroeste, Thriller",
    "duracao": 108,
    "imdb": "tt35606013",
-   "popularidade": 3.5
+   "popularidade": 3.8
   },
   {
    "id": 1466228,
@@ -417,7 +395,18 @@
    "generos": "Comédia, Faroeste, Romance",
    "duracao": 129,
    "imdb": "tt36593129",
-   "popularidade": 6.2
+   "popularidade": 5.5
+  },
+  {
+   "id": 1195803,
+   "titulo": "Wicker: Feito Sob Medida",
+   "original": "Wicker",
+   "estreia": "2027-02-18",
+   "sinopse": "Em uma pequena vila litorânea, uma pescadora solitária, cansada de ser ridicularizada por seus vizinhos, encomenda a um artesão a criação de um marido feito de vime. Quando seu extraordinário novo marido supera todas as suas expectativas, o romance nada convencional entre os dois desperta desejo, fascínio e ciúme por toda a vila, virando a comunidade de cabeça para baixo.",
+   "generos": "Romance, Fantasia, Comédia",
+   "duracao": 105,
+   "imdb": "tt29611136",
+   "popularidade": 23.9
   },
   {
    "id": 1473784,
@@ -428,7 +417,7 @@
    "generos": "Drama, Thriller",
    "duracao": 126,
    "imdb": "tt36770512",
-   "popularidade": 7.0
+   "popularidade": 6.9
   },
   {
    "id": 1480503,
@@ -439,7 +428,7 @@
    "generos": "Animação, Família, Aventura, Fantasia, Comédia",
    "duracao": 0,
    "imdb": "tt31339071",
-   "popularidade": 5.9
+   "popularidade": 4.6
   },
   {
    "id": 1517333,
@@ -461,7 +450,7 @@
    "generos": "Animação, Drama, Comédia, História",
    "duracao": 102,
    "imdb": "tt22183852",
-   "popularidade": 7.0
+   "popularidade": 7.2
   },
   {
    "id": 1497464,
@@ -472,7 +461,7 @@
    "generos": "Animação, Comédia, Crime, Família",
    "duracao": 98,
    "imdb": "tt26443610",
-   "popularidade": 9.6
+   "popularidade": 8.9
   },
   {
    "id": 615121,
@@ -483,7 +472,7 @@
    "generos": "Crime, Romance, Thriller",
    "duracao": 130,
    "imdb": "tt5500064",
-   "popularidade": 3.6
+   "popularidade": 3.5
   },
   {
    "id": 1125822,
@@ -494,7 +483,7 @@
    "generos": "Romance, Fantasia",
    "duracao": 115,
    "imdb": "tt27725750",
-   "popularidade": 2.8
+   "popularidade": 3.1
   },
   {
    "id": 1297467,
@@ -505,7 +494,7 @@
    "generos": "Terror, Thriller",
    "duracao": 0,
    "imdb": "tt32492552",
-   "popularidade": 11.9
+   "popularidade": 12.1
   },
   {
    "id": 1487395,
@@ -516,7 +505,7 @@
    "generos": "Drama",
    "duracao": 0,
    "imdb": "tt42833482",
-   "popularidade": 4.0
+   "popularidade": 3.2
   },
   {
    "id": 458896,
@@ -527,7 +516,7 @@
    "generos": "Drama",
    "duracao": 0,
    "imdb": "tt4540534",
-   "popularidade": 5.6
+   "popularidade": 4.5
   },
   {
    "id": 1401586,
@@ -538,7 +527,7 @@
    "generos": "Comédia, Ação, Família, Ficção científica",
    "duracao": 0,
    "imdb": "tt16744566",
-   "popularidade": 20.8
+   "popularidade": 20.6
   },
   {
    "id": 1288438,
@@ -549,7 +538,7 @@
    "generos": "Ficção científica, Ação, Aventura",
    "duracao": 113,
    "imdb": "tt32561550",
-   "popularidade": 11.1
+   "popularidade": 10.5
   },
   {
    "id": 1718699,
@@ -560,7 +549,7 @@
    "generos": "Animação, Ficção científica, Comédia, Romance, Família",
    "duracao": 0,
    "imdb": "tt43609247",
-   "popularidade": 9.7
+   "popularidade": 9.0
   },
   {
    "id": 1266643,
@@ -571,7 +560,7 @@
    "generos": "Ação, Thriller",
    "duracao": 0,
    "imdb": "tt18795088",
-   "popularidade": 2.9
+   "popularidade": 3.1
   },
   {
    "id": 1566920,
@@ -582,7 +571,18 @@
    "generos": "Animação, Drama, Mistério",
    "duracao": 119,
    "imdb": "tt39110207",
-   "popularidade": 9.8
+   "popularidade": 9.2
+  },
+  {
+   "id": 1256192,
+   "titulo": "27 ans et demi",
+   "original": "27 ans et demi",
+   "estreia": "2027-04-01",
+   "sinopse": "Um jovem professor é expulso de casa após um colapso nervoso e encontra nos antigos amigos de infância o apoio necessário para atravessar esse momento delicado.",
+   "generos": "Drama, Cinema TV",
+   "duracao": 88,
+   "imdb": "tt31869782",
+   "popularidade": 2.1
   },
   {
    "id": 1151265,
@@ -593,7 +593,7 @@
    "generos": "Animação, Aventura, Fantasia",
    "duracao": 88,
    "imdb": "tt20259240",
-   "popularidade": 4.7
+   "popularidade": 4.6
   },
   {
    "id": 1397972,
@@ -604,7 +604,18 @@
    "generos": "Crime, Thriller",
    "duracao": 0,
    "imdb": "tt34900169",
-   "popularidade": 4.3
+   "popularidade": 4.7
+  },
+  {
+   "id": 1381087,
+   "titulo": "Monitor",
+   "original": "Monitor",
+   "estreia": "2027-04-15",
+   "sinopse": "",
+   "generos": "Terror, Mistério",
+   "duracao": 88,
+   "imdb": "tt34383418",
+   "popularidade": 2.2
   },
   {
    "id": 1306322,
@@ -615,7 +626,7 @@
    "generos": "Comédia, Ficção científica, Aventura",
    "duracao": 0,
    "imdb": "tt32659463",
-   "popularidade": 6.3
+   "popularidade": 6.5
   },
   {
    "id": 1177369,
@@ -626,7 +637,7 @@
    "generos": "Ação, Aventura, Fantasia",
    "duracao": 0,
    "imdb": "tt29873948",
-   "popularidade": 33.4
+   "popularidade": 32.1
   },
   {
    "id": 1559269,
@@ -637,7 +648,7 @@
    "generos": "Comédia, Thriller",
    "duracao": 97,
    "imdb": "tt38629979",
-   "popularidade": 2.2
+   "popularidade": 2.6
   },
   {
    "id": 532652,
@@ -648,18 +659,18 @@
    "generos": "Drama",
    "duracao": 0,
    "imdb": "tt5795232",
-   "popularidade": 5.9
+   "popularidade": 4.7
   },
   {
    "id": 1540936,
    "titulo": "Tudo Menos Fantasmas",
-   "original": "Anything but Ghosts",
+   "original": "Anything But Ghosts",
    "estreia": "2027-05-06",
    "sinopse": "Dois vigaristas que operam um falso negócio de investigação paranormal são arrastados para um pesadelo aterrorizante após encontrarem uma entidade maligna real.",
    "generos": "Terror, Comédia",
    "duracao": 0,
    "imdb": "tt38120758",
-   "popularidade": 15.1
+   "popularidade": 15.5
   },
   {
    "id": 1138528,
@@ -670,7 +681,7 @@
    "generos": "Aventura, Animação, Comédia, Fantasia, Família",
    "duracao": 109,
    "imdb": "tt28018076",
-   "popularidade": 2.6
+   "popularidade": 3.0
   },
   {
    "id": 1617050,
@@ -681,7 +692,7 @@
    "generos": "Drama",
    "duracao": 0,
    "imdb": null,
-   "popularidade": 2.6
+   "popularidade": 2.4
   },
   {
    "id": 1417668,
@@ -692,7 +703,7 @@
    "generos": "Ficção científica, Aventura, Ação",
    "duracao": 0,
    "imdb": "tt28069611",
-   "popularidade": 9.7
+   "popularidade": 9.3
   },
   {
    "id": 1150369,
@@ -703,7 +714,7 @@
    "generos": "Ação, Drama, Thriller",
    "duracao": 0,
    "imdb": "tt36963968",
-   "popularidade": 3.2
+   "popularidade": 3.7
   },
   {
    "id": 1458319,
@@ -714,7 +725,7 @@
    "generos": "Fantasia, Família, Ação, Aventura",
    "duracao": 0,
    "imdb": "tt36416299",
-   "popularidade": 6.7
+   "popularidade": 6.6
   },
   {
    "id": 1303855,
@@ -725,7 +736,7 @@
    "generos": "Terror, Thriller",
    "duracao": 0,
    "imdb": "tt32605118",
-   "popularidade": 2.0
+   "popularidade": 2.4
   },
   {
    "id": 911916,
@@ -736,7 +747,7 @@
    "generos": "Animação, Ação, Aventura, Ficção científica",
    "duracao": 0,
    "imdb": "tt16360004",
-   "popularidade": 16.9
+   "popularidade": 17.9
   },
   {
    "id": 1221973,
@@ -747,7 +758,7 @@
    "generos": "Crime",
    "duracao": 140,
    "imdb": "tt20374502",
-   "popularidade": 2.2
+   "popularidade": 2.3
   },
   {
    "id": 421892,
@@ -758,7 +769,7 @@
    "generos": "Comédia, Animação, Fantasia, Aventura, Família",
    "duracao": 0,
    "imdb": "tt6113186",
-   "popularidade": 12.8
+   "popularidade": 13.7
   },
   {
    "id": 1523140,
@@ -769,7 +780,7 @@
    "generos": "Ação, Ficção científica, Aventura",
    "duracao": 0,
    "imdb": "tt37833661",
-   "popularidade": 6.4
+   "popularidade": 7.0
   },
   {
    "id": 1461519,
@@ -780,7 +791,7 @@
    "generos": "Família, Fantasia, Comédia, Aventura",
    "duracao": 0,
    "imdb": "tt37788431",
-   "popularidade": 5.1
+   "popularidade": 4.9
   },
   {
    "id": 1658611,
@@ -791,7 +802,7 @@
    "generos": "Drama",
    "duracao": 0,
    "imdb": "tt41857193",
-   "popularidade": 3.6
+   "popularidade": 3.5
   },
   {
    "id": 1324923,
@@ -802,7 +813,7 @@
    "generos": "Terror, Ficção científica, Thriller",
    "duracao": 0,
    "imdb": "tt36495786",
-   "popularidade": 3.4
+   "popularidade": 3.8
   },
   {
    "id": 1403836,
@@ -813,7 +824,7 @@
    "generos": "Animação, Família, Comédia",
    "duracao": 0,
    "imdb": "tt35050152",
-   "popularidade": 4.6
+   "popularidade": 5.0
   },
   {
    "id": 1477483,
@@ -824,7 +835,7 @@
    "generos": "Drama, Música",
    "duracao": 0,
    "imdb": "tt30094801",
-   "popularidade": 2.6
+   "popularidade": 2.5
   },
   {
    "id": 1156621,
@@ -835,7 +846,7 @@
    "generos": "Ação, Animação, Comédia, Família, Ficção científica",
    "duracao": 0,
    "imdb": "tt31512072",
-   "popularidade": 2.5
+   "popularidade": 2.8
   },
   {
    "id": 1554353,
@@ -868,7 +879,7 @@
    "generos": "Terror",
    "duracao": 0,
    "imdb": "tt39675554",
-   "popularidade": 2.4
+   "popularidade": 2.3
   },
   {
    "id": 1288211,
@@ -879,7 +890,7 @@
    "generos": "Drama, Aventura, Ação",
    "duracao": 0,
    "imdb": "tt33075482",
-   "popularidade": 2.9
+   "popularidade": 3.2
   },
   {
    "id": 1727503,
@@ -890,7 +901,7 @@
    "generos": "História, Drama",
    "duracao": 0,
    "imdb": null,
-   "popularidade": 3.1
+   "popularidade": 2.7
   },
   {
    "id": 1615938,
@@ -901,7 +912,7 @@
    "generos": "Animação, Comédia, Fantasia, Mistério, Família",
    "duracao": 0,
    "imdb": "tt43674934",
-   "popularidade": 3.3
+   "popularidade": 3.6
   },
   {
    "id": 1574840,
@@ -912,7 +923,7 @@
    "generos": "Aventura, Fantasia, Ação",
    "duracao": 0,
    "imdb": "tt22408968",
-   "popularidade": 5.4
+   "popularidade": 5.6
   },
   {
    "id": 1755624,
@@ -934,6 +945,17 @@
    "generos": "Terror, Mistério",
    "duracao": 6,
    "imdb": "tt50630518",
+   "popularidade": 2.2
+  },
+  {
+   "id": 1673868,
+   "titulo": "Charlie vs. a Fábrica de Chocolate",
+   "original": "Charlie vs. the Chocolate Factory",
+   "estreia": "2027-11-05",
+   "sinopse": "",
+   "generos": "Animação, Fantasia, Família, Comédia",
+   "duracao": 0,
+   "imdb": "tt11998406",
    "popularidade": 2.4
   },
   {
@@ -945,7 +967,18 @@
    "generos": "Aventura, Animação, Família, Fantasia, Comédia",
    "duracao": 0,
    "imdb": "tt26680923",
-   "popularidade": 7.3
+   "popularidade": 8.0
+  },
+  {
+   "id": 1689544,
+   "titulo": "Starman",
+   "original": "Starman",
+   "estreia": "2027-12-02",
+   "sinopse": "",
+   "generos": "Ficção científica, Thriller",
+   "duracao": 0,
+   "imdb": "tt43599360",
+   "popularidade": 2.1
   },
   {
    "id": 1712303,
@@ -956,7 +989,7 @@
    "generos": "Comédia, Ação, Crime",
    "duracao": 0,
    "imdb": "tt32744352",
-   "popularidade": 2.3
+   "popularidade": 2.6
   },
   {
    "id": 1090869,
@@ -967,7 +1000,7 @@
    "generos": "Fantasia, Aventura, Ação",
    "duracao": 0,
    "imdb": "tt32328070",
-   "popularidade": 10.5
+   "popularidade": 10.2
   },
   {
    "id": 1003598,
@@ -978,7 +1011,7 @@
    "generos": "Ficção científica, Ação, Aventura",
    "duracao": 0,
    "imdb": "tt21361444",
-   "popularidade": 102.6
+   "popularidade": 94.8
   },
   {
    "id": 1601898,
@@ -989,7 +1022,7 @@
    "generos": "Comédia, Romance",
    "duracao": 0,
    "imdb": "tt39570048",
-   "popularidade": 2.6
+   "popularidade": 3.5
   }
  ]
 }

@@ -1,0 +1,39 @@
+{
+ "atualizado_em": "2026-12-27T15:14:40+00:00",
+ "filmes": [
+  {
+   "slug": "duna-parte-3",
+   "cinemas": {
+    "cineflix": "2026-12-27",
+    "flamboyant": "2026-12-27"
+   },
+   "titulo": "Duna - Parte 3",
+   "generos": "Ação, Aventura, Ficção Científica"
+  },
+  {
+   "slug": "vingadores-doutor-destino",
+   "cinemas": {
+    "cineflix": "2026-12-27",
+    "flamboyant": "2026-12-27"
+   },
+   "titulo": "Vingadores: Doutor Destino",
+   "generos": "Ação, Aventura"
+  },
+  {
+   "slug": "os-farofeiros-3",
+   "cinemas": {
+    "cineflix": "2026-12-27"
+   },
+   "titulo": "Os Farofeiros 3",
+   "generos": "Comédia"
+  },
+  {
+   "slug": "verao-da-lata",
+   "cinemas": {
+    "cineflix": "2026-12-27"
+   },
+   "titulo": "Verão Da Lata",
+   "generos": "Comédia, Policial"
+  }
+ ]
+}
