@@ -1,13 +1,13 @@
 {
- "atualizado_em": "2026-12-27T22:29:12+00:00",
+ "atualizado_em": "2026-12-28T19:51:14+00:00",
  "filmes": [
   {
    "slug": "duna-parte-3",
    "titulo": "Duna - Parte 3",
    "generos": "Ação, Aventura, Ficção Científica",
    "cinemas": {
-    "cineflix": "2026-12-27",
-    "flamboyant": "2026-12-27"
+    "cineflix": "2026-12-28",
+    "flamboyant": "2026-12-28"
    }
   },
   {
@@ -15,8 +15,8 @@
    "titulo": "Vingadores: Doutor Destino",
    "generos": "Ação, Aventura",
    "cinemas": {
-    "cineflix": "2026-12-27",
-    "flamboyant": "2026-12-27"
+    "cineflix": "2026-12-28",
+    "flamboyant": "2026-12-28"
    }
   },
   {
