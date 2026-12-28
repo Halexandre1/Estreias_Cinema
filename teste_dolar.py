@@ -6,8 +6,8 @@ U = {'sgs': 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/3?for
 print('== agora', dt.datetime.now(dt.timezone.utc))
 JS = """async (u)=>{const t=Date.now();try{const r=await fetch(u,{credentials:'omit'});return [r.status,Date.now()-t+'ms',(await r.text()).slice(0,400)]}catch(e){return ['BLOQUEADO',String(e)]}}"""
 with sync_playwright() as p:
-    for n in ('chromium', 'webkit'):
-        b = getattr(p, n).launch(); pg = b.new_page()
+    for n in ('chrome',):
+        b = p.chromium.launch(channel='chrome'); pg = b.new_page()
         pg.goto('https://halexandre1.github.io/Estreias_Cinema/em_cartaz.json')
         for k, u in U.items():
             for _ in range(2): print(n, k, pg.evaluate(JS, u))
