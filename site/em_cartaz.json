@@ -1,14 +1,14 @@
 {
- "atualizado_em": "2026-12-30T17:10:16+00:00",
+ "atualizado_em": "2026-12-30T23:45:49+00:00",
  "filmes": [
   {
    "slug": "angry-birds-3-o-filme",
+   "titulo": "Angry Birds 3 - O Filme",
+   "generos": "Animação",
    "cinemas": {
     "cineflix": "2026-12-30",
     "flamboyant": "2026-12-30"
-   },
-   "titulo": "Angry Birds 3 - O Filme",
-   "generos": "Animação"
+   }
   },
   {
    "slug": "duna-parte-3",
