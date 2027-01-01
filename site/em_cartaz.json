@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2027-01-01T22:39:44+00:00",
+ "atualizado_em": "2027-01-01T23:52:19+00:00",
  "filmes": [
   {
    "slug": "angry-birds-3-o-filme",
@@ -27,6 +27,14 @@
     "cineflix": "2027-01-01",
     "flamboyant": "2027-01-01"
    }
+  },
+  {
+   "slug": "jogos-vorazes-amanhecer-na-colheita",
+   "cinemas": {
+    "flamboyant": "2027-01-01"
+   },
+   "titulo": "Jogos Vorazes: Amanhecer Na Colheita",
+   "generos": "Ação, Aventura"
   }
  ]
 }
