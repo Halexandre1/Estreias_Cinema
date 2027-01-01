@@ -257,6 +257,16 @@ def main():
     with open(SAIDA_DET, "w", encoding="utf-8") as f:
         json.dump({str(k): v for k, v in detalhes_out.items() if k in ids_ok}, f,
                   ensure_ascii=False, separators=(",", ":"))
+    # detalhes divididos em 100 arquivos pequenos (pelo final do código do filme):
+    # ao abrir um filme, o painel baixa só uns 50 KB em vez do arquivo inteiro
+    os.makedirs("site/det", exist_ok=True)
+    partes = {}
+    for k, v in detalhes_out.items():
+        if k in ids_ok:
+            partes.setdefault(int(k) % 100, {})[str(k)] = v
+    for n in range(100):
+        with open(f"site/det/{n:02d}.json", "w", encoding="utf-8") as f:
+            json.dump(partes.get(n, {}), f, ensure_ascii=False, separators=(",", ":"))
     # elenco principal e direção, num arquivo à parte, para a busca por ator/diretor
     pessoas = {}
     for f in filmes:

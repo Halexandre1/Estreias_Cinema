@@ -230,7 +230,7 @@
     <div class="linha-f">
       <a href="#" class="mini-logo-link" onclick="scrollTo({top:0,behavior:'smooth'});return false" title="Voltar ao topo"><img src="emblema.png" alt="HAlexandre" class="mini-logo"></a>
       <div class="anos" id="anos"></div>
-      <input class="busca" id="q" type="search" placeholder="Buscar filme, ator ou diretor…" oninput="aplicar()">
+      <input class="busca" id="q" type="search" placeholder="Buscar filme, ator ou diretor…" oninput="clearTimeout(window._tb);window._tb=setTimeout(aplicar,180)">
       <select id="f-genero" onchange="aplicar()" aria-label="Gênero"><option value="">Todos os gêneros</option></select>
       <select id="f-estudio" onchange="aplicar()" aria-label="Estúdio"><option value="">Todos os estúdios</option></select>
       <select id="f-pais" onchange="aplicar()" aria-label="País"><option value="">Todos os países</option></select>
@@ -329,17 +329,26 @@ const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 // ("homem aranha" = "Homem-Aranha", "spiderman" = "Spider-Man", "vingadores ultimato" = "Vingadores: Ultimato")
 const palavras=s=>norm(s).replace(/&/g," e ").replace(/[^a-z0-9]+/g," ").trim();
 const colado=s=>palavras(s).replace(/ /g,"");
+// os títulos e nomes já "limpos" são preparados uma vez só; o resultado de cada busca fica guardado
+let MEMO={q:null,termos:[],qc:"",res:new Map()};
+function prepararBusca(){FILMES.forEach(f=>{f._alvo=palavras(f.titulo+" "+f.original);f._colado=colado(f.titulo)+" "+colado(f.original)})}
 function casa(f,q){
   if(!q) return true;
-  const alvo=palavras(f.titulo+" "+f.original), alvoColado=colado(f.titulo)+" "+colado(f.original);
-  const termos=palavras(q).split(" ").filter(Boolean);
-  return termos.every(t=>alvo.includes(t)) || alvoColado.includes(colado(q)) || !!pessoaQueCasa(f,q);
+  if(MEMO.q!==q) MEMO={q,termos:palavras(q).split(" ").filter(Boolean),qc:colado(q),res:new Map()};
+  let r=MEMO.res.get(f);
+  if(r===undefined){
+    if(f._alvo===undefined){f._alvo=palavras(f.titulo+" "+f.original);f._colado=colado(f.titulo)+" "+colado(f.original)}
+    r=MEMO.termos.every(t=>f._alvo.includes(t)) || f._colado.includes(MEMO.qc) || !!pessoaQueCasa(f,q);
+    MEMO.res.set(f,r);
+  }
+  return r;
 }
 // ator ou diretor do filme que bate com a busca (ex.: "adam sandler", "sandler", "spielberg")
 function pessoaQueCasa(f,q){
-  if(!q||!f.pessoas) return null;
-  const termos=palavras(q).split(" ").filter(Boolean);
-  return f.pessoas.find(p=>{const n=" "+palavras(p)+" ";return termos.every(t=>n.includes(" "+t))})||null;
+  if(!q||!f.pessoas||!f.pessoas.length) return null;
+  const termos=MEMO.q===q?MEMO.termos:palavras(q).split(" ").filter(Boolean);
+  const i=f._pess.findIndex(n=>termos.every(t=>n.includes(" "+t)));
+  return i<0?null:f.pessoas[i];
 }
 const PAISES={"United States of America":"EUA","United States":"EUA","Hong Kong SAR China":"Hong Kong","Croatia":"Croácia","Nigeria":"Nigéria","Serbia":"Sérvia","Vietnam":"Vietnã","Philippines":"Filipinas","Egypt":"Egito","Greece":"Grécia","Portugal":"Portugal","Romania":"Romênia","Bulgaria":"Bulgária","Peru":"Peru","Pakistan":"Paquistão","Malaysia":"Malásia","Singapore":"Singapura","Luxembourg":"Luxemburgo","Ukraine":"Ucrânia","Lithuania":"Lituânia","Estonia":"Estônia","Latvia":"Letônia","Cyprus":"Chipre","Qatar":"Catar","Jordan":"Jordânia","Lebanon":"Líbano","Tunisia":"Tunísia","Kazakhstan":"Cazaquistão","United Kingdom":"Reino Unido","China":"China","Japan":"Japão","France":"França","Canada":"Canadá","Germany":"Alemanha","South Korea":"Coreia do Sul","India":"Índia","Brazil":"Brasil","Australia":"Austrália","New Zealand":"Nova Zelândia","Spain":"Espanha","Italy":"Itália","Mexico":"México","Hong Kong":"Hong Kong","Ireland":"Irlanda","Belgium":"Bélgica","Hungary":"Hungria","Czech Republic":"Rep. Tcheca","Morocco":"Marrocos","Taiwan":"Taiwan","Thailand":"Tailândia","Indonesia":"Indonésia","Turkey":"Turquia","Russia":"Rússia","Malta":"Malta","Iceland":"Islândia","Norway":"Noruega","Sweden":"Suécia","Denmark":"Dinamarca","Finland":"Finlândia","Poland":"Polônia","Argentina":"Argentina","Chile":"Chile","Colombia":"Colômbia","South Africa":"África do Sul","Netherlands":"Holanda","Switzerland":"Suíça","Austria":"Áustria","Saudi Arabia":"Arábia Saudita","United Arab Emirates":"Emirados Árabes"};
 const pais=p=>PAISES[p]||p;
@@ -447,7 +456,10 @@ function aplicar(){
 
 function limpar(){$("q").value="";["f-genero","f-estudio","f-pais","f-orc"].forEach(i=>$(i).value="");aplicar()}
 
-function render(){renderKpis();renderBarras();renderAnalise();renderTabela();renderBandeja()}
+// o gráfico de análise só é montado quando está na tela (ou quando chega nela)
+let ANALISE_PENDENTE=false, ANALISE_VISIVEL=false;
+function renderAnaliseQuandoVisivel(){if(ANALISE_VISIVEL){ANALISE_PENDENTE=false;renderAnalise()}else ANALISE_PENDENTE=true}
+function render(){renderKpis();renderBarras();renderAnaliseQuandoVisivel();renderTabela();renderBandeja()}
 
 function renderKpis(){
   const f=FILTRADOS, total=f.reduce((s,x)=>s+x.receita,0);
@@ -620,10 +632,11 @@ function renderAnalise(){
 function anos_(){anos();opcoes();aplicar();scrollTo({top:0,behavior:"smooth"})}
 
 // ================= card do filme =================
-async function carregarDetalhes(){
-  if(DET) return DET;
-  try{DET=await fetch("detalhes.json",{cache:"no-store"}).then(r=>r.json())}catch(e){DET={}}
-  return DET;
+// detalhes vêm em 100 arquivos pequenos (pelo final do código do filme); cada parte é baixada uma vez só
+async function carregarDetalhes(id){
+  DET=DET||{}; const n=String(id%100).padStart(2,"0");
+  if(!DET[n]){try{DET[n]=await fetch(`det/${n}.json`).then(r=>r.json())}catch(e){DET[n]={}}}
+  return DET[n];
 }
 function abrirJanela(html){$("janela-corpo").innerHTML=html;document.querySelector(".janela").classList.toggle("larga",html.includes("cmp-5"));$("fundo").classList.add("on");document.body.style.overflow="hidden";esconder()}
 function fechar(){$("fundo").classList.remove("on");$("janela-corpo").innerHTML="";document.body.style.overflow=""}
@@ -631,7 +644,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
 async function abrirFilme(id){
   const f=FILMES.find(x=>x.id===id); if(!f) return;
   abrirJanela('<div class="vazio">Carregando…</div>');
-  const d=(await carregarDetalhes())[id]||{};
+  const d=(await carregarDetalhes(id))[id]||{};
   const st=situacao(f), l=lucro(f), parte=f.receita*PARTE;
   const imdb=f.imdb?`https://www.imdb.com/title/${f.imdb}/`:"";
   const h=f.duracao?`${Math.floor(f.duracao/60)}h${String(f.duracao%60).padStart(2,"0")}`:"";
@@ -720,9 +733,9 @@ function exportar(){
   a.download=`bilheterias_${ANO==='todos'?'todos_os_tempos':ANO.replace('d','decada_')}.csv`; a.click(); URL.revokeObjectURL(a.href);
 }
 
-fetch("bilheteria.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+fetch("bilheteria.json").then(r=>r.json()).then(d=>{
   FILMES=d.filmes||[]; DOLAR=d.dolar; INF=d.inflacao||null;
-  FILMES.forEach(f=>{f.r0=f.receita;f.o0=f.orcamento});
+  FILMES.forEach(f=>{f.r0=f.receita;f.o0=f.orcamento}); prepararBusca();
   if(!INF){$("i-hoje").disabled=true;$("i-hoje").title="Índice de inflação indisponível"}
   else $("i-hoje").title=`Valores corrigidos pela inflação dos EUA até ${INF.base}`, $("i-hoje").textContent=`Corrigido (${INF.base})`;
   if(!DOLAR){$("m-brl").disabled=true;$("m-brl").title="Cotação indisponível hoje"}
@@ -731,13 +744,15 @@ fetch("bilheteria.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   $("p-estudio").value=String(Math.round(PARTE*100)); $("p-mkt").value=String(Math.round(MKT*100)); textoFormula();
   anos(); opcoes(); aplicar();
   // atores e diretores chegam depois, em segundo plano, para não atrasar a abertura
-  fetch("pessoas.json",{cache:"no-store"}).then(r=>r.json()).then(p=>{
-    FILMES.forEach(f=>{f.pessoas=p[f.id]||[]});
+  fetch("pessoas.json").then(r=>r.json()).then(p=>{
+    FILMES.forEach(f=>{f.pessoas=p[f.id]||[];f._pess=f.pessoas.map(n=>" "+palavras(n)+" ")}); MEMO.q=null;
     if($("q").value.trim()) aplicar();
   }).catch(()=>{});
 }).catch(()=>{$("kpis").innerHTML='<div class="vazio" style="grid-column:1/-1">Não consegui carregar os dados agora. Tente de novo em instantes.</div>'});
 </script>
 <script>
+  new IntersectionObserver(([e])=>{ANALISE_VISIVEL=e.isIntersecting;if(ANALISE_VISIVEL&&ANALISE_PENDENTE){ANALISE_PENDENTE=false;renderAnalise()}},{rootMargin:"300px"})
+    .observe(document.getElementById("analise"));
   // mostra o emblema na barra de filtros quando o cabeçalho sai da tela
   new IntersectionObserver(([e])=>document.body.classList.toggle("rolou",!e.isIntersecting))
     .observe(document.getElementById("cabecalho"));
