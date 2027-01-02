@@ -1,13 +1,13 @@
 {
- "atualizado_em": "2027-01-01T23:52:19+00:00",
+ "atualizado_em": "2027-01-02T16:27:08+00:00",
  "filmes": [
   {
    "slug": "angry-birds-3-o-filme",
    "titulo": "Angry Birds 3 - O Filme",
    "generos": "Animação",
    "cinemas": {
-    "cineflix": "2027-01-01",
-    "flamboyant": "2027-01-01"
+    "cineflix": "2027-01-02",
+    "flamboyant": "2027-01-02"
    }
   },
   {
@@ -15,8 +15,8 @@
    "titulo": "Duna - Parte 3",
    "generos": "Ação, Aventura, Ficção Científica",
    "cinemas": {
-    "cineflix": "2027-01-01",
-    "flamboyant": "2027-01-01"
+    "cineflix": "2027-01-02",
+    "flamboyant": "2027-01-02"
    }
   },
   {
@@ -24,17 +24,17 @@
    "titulo": "Vingadores: Doutor Destino",
    "generos": "Ação, Aventura",
    "cinemas": {
-    "cineflix": "2027-01-01",
-    "flamboyant": "2027-01-01"
+    "cineflix": "2027-01-02",
+    "flamboyant": "2027-01-02"
    }
   },
   {
    "slug": "jogos-vorazes-amanhecer-na-colheita",
+   "titulo": "Jogos Vorazes: Amanhecer Na Colheita",
+   "generos": "Ação, Aventura",
    "cinemas": {
     "flamboyant": "2027-01-01"
-   },
-   "titulo": "Jogos Vorazes: Amanhecer Na Colheita",
-   "generos": "Ação, Aventura"
+   }
   }
  ]
 }
